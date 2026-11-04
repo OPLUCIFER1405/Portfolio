@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Focus.OS: Pomodoro Desktop App | Gaurang Jalnapurkar</title>
+  <meta name="description" content="Focus.OS — A modern Pomodoro desktop productivity application developed with Python and PySide6 featuring ring animation and a collapsible sidebar.">
+
+  <script>
+    try {
+      const savedTheme = localStorage.getItem('portfolio-theme');
+      if (savedTheme) document.documentElement.setAttribute('data-theme', savedTheme);
+    } catch (e) {}
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../style.css">
+  <script src="../script.js" defer></script>
+</head>
+<body class="project-page-body">
+
+  <div class="scroll-progress-bar" id="scrollProgressBar" aria-hidden="true"></div>
+
+  <header class="top-header">
+    <a href="../index.html#projects" class="brand-logo" aria-label="Back to portfolio home">
+      <span class="logo-symbol">←</span>
+      <span class="logo-text">Back to Projects</span>
+    </a>
+
+    <div class="header-controls">
+      <button class="theme-toggle-btn" id="themeToggleBtn" type="button" aria-label="Switch theme" title="Toggle theme">
+        <span class="theme-icon" aria-hidden="true">☼</span>
+        <span class="theme-label">Theme</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="project-detail-container">
+
+    <header class="project-header">
+      <div class="project-header-meta">
+        <span class="project-category-tag">SOFTWARE · DESKTOP APPLICATION</span>
+        <span class="skill-badge badge-built">Completed Build</span>
+      </div>
+
+      <h1 class="project-main-title">Focus.OS</h1>
+      <p class="project-tagline">A Pomodoro desktop application designed with Python, PySide6, and modern interface aesthetics.</p>
+
+      <div class="project-meta-strip">
+        <div class="meta-strip-item">
+          <span class="strip-label">ROLE / SCOPE</span>
+          <span class="strip-val">Solo Developer · Desktop GUI</span>
+        </div>
+        <div class="meta-strip-item">
+          <span class="strip-label">TECH STACK</span>
+          <span class="strip-val">Python, PySide6, Qt GUI</span>
+        </div>
+        <div class="meta-strip-item">
+          <span class="strip-label">STATUS</span>
+          <span class="strip-val">Functional Desktop Release</span>
+        </div>
+      </div>
+    </header>
+
+    <section class="project-section">
+      <h2 class="project-section-heading">Overview</h2>
+      <div class="project-prose">
+        <p>
+          Focus.OS is a minimalist desktop productivity tool developed to make focused work sessions visual, 
+          structured, and distraction-free.
+        </p>
+        <p>
+          Built using Python and PySide6, the application pairs standard Pomodoro intervals with a custom 
+          circular ring countdown animation and a collapsible sidebar for managing work and break intervals.
+        </p>
+      </div>
+    </section>
+
+    <section class="project-section">
+      <h2 class="project-section-heading">Key Features</h2>
+      <div class="project-features-grid">
+        <div class="project-feature-card">
+          <div class="feature-card-header">
+            <span class="feature-icon">⏱</span>
+            <h3 class="feature-title">Focus Timer Engine</h3>
+          </div>
+          <p class="feature-desc">
+            Configurable work and rest intervals adhering to the Pomodoro technique with accurate timer threading.
+          </p>
+        </div>
+
+        <div class="project-feature-card">
+          <div class="feature-card-header">
+            <span class="feature-icon">⭕</span>
+            <h3 class="feature-title">Ring Animation</h3>
+          </div>
+          <p class="feature-desc">
+            Custom-painted Qt circular countdown ring providing real-time visual progress as work sessions elapse.
+          </p>
+        </div>
+
+        <div class="project-feature-card">
+          <div class="feature-card-header">
+            <span class="feature-icon">🎛</span>
+            <h3 class="feature-title">Sidebar Controls</h3>
+          </div>
+          <p class="feature-desc">
+            Sleek drawer sidebar for interval adjustments, session tracking, and audio cue toggles.
+          </p>
+        </div>
+
+        <div class="project-feature-card">
+          <div class="feature-card-header">
+            <span class="feature-icon">🎨</span>
+            <h3 class="feature-title">Modern Dark Theme</h3>
+          </div>
+          <p class="feature-desc">
+            High-contrast dark surface palette tailored for focused development environments without eye strain.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="project-section">
+      <h2 class="project-section-heading">Screenshots &amp; Interface</h2>
+      <div class="project-media-container">
+        <div class="project-screenshot-placeholder">
+          <div class="screenshot-box">
+            <span class="shot-icon">🖥</span>
+            <p class="shot-title">Focus.OS Interface Preview</p>
+            <p class="shot-sub">Screenshots will appear here once added to <code>assets/projects/focus-os/</code></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="project-section">
+      <h2 class="project-section-heading">Source Code &amp; Repository</h2>
+      <div class="project-links-panel">
+        <p class="links-intro">Source code and release files for Focus.OS:</p>
+        <div class="links-actions">
+          <a href="https://github.com/OPLUCIFER1405/Focus.OS" class="btn btn-primary" target="_blank" rel="noopener noreferrer">
+            <span>GitHub Repository</span>
+            <span class="btn-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a href="../index.html#projects" class="btn btn-secondary">
+            <span>← Back to All Projects</span>
+          </a>
+        </div>
+        <p class="repo-note">
+          <span class="note-dot"></span>
+          <span>Verified active repository: <code>OPLUCIFER1405/Focus.OS</code></span>
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer project-page-footer">
+    <div class="footer-container">
+      <p class="footer-copy">© Gaurang Jalnapurkar · VIT Pune</p>
+      <p class="footer-meta"><a href="../index.html" class="text-link">← Back to Portfolio</a></p>
+    </div>
+  </footer>
+
+</body>
+</html>
+

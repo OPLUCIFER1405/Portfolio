@@ -1,0 +1,8 @@
+# Backup & temporary folders
+Chatgpt/
+Claude/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini

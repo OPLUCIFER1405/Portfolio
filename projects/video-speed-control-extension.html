@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Video Speed Control Extension | Gaurang Jalnapurkar</title>
+  <meta name="description" content="Video Speed Control Extension — A lightweight browser extension for granular keyboard-driven video playback speed control built with JavaScript and WebExtensions APIs.">
+
+  <script>
+    try {
+      const savedTheme = localStorage.getItem('portfolio-theme');
+      if (savedTheme) document.documentElement.setAttribute('data-theme', savedTheme);
+    } catch (e) {}
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../style.css">
+  <script src="../script.js" defer></script>
+</head>
+<body class="project-page-body">
+
+  <div class="scroll-progress-bar" id="scrollProgressBar" aria-hidden="true"></div>
+
+  <header class="top-header">
+    <a href="../index.html#projects" class="brand-logo" aria-label="Back to portfolio home">
+      <span class="logo-symbol">←</span>
+      <span class="logo-text">Back to Projects</span>
+    </a>
+
+    <div class="header-controls">
+      <button class="theme-toggle-btn" id="themeToggleBtn" type="button" aria-label="Switch theme" title="Toggle theme">
+        <span class="theme-icon" aria-hidden="true">☼</span>
+        <span class="theme-label">Theme</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="project-detail-container">
+
+    <header class="project-header">
+      <div class="project-header-meta">
+        <span class="project-category-tag">BROWSER EXTENSION · JAVASCRIPT &amp; WEBEXTENSIONS</span>
+        <span class="skill-badge badge-built">Completed Build</span>
+      </div>
+
+      <h1 class="project-main-title">Video Speed Control Extension</h1>
+      <p class="project-tagline">A lightweight browser extension giving users granular, keyboard-driven speed control over HTML5 video playback.</p>
+
+      <div class="project-meta-strip">
+        <div class="meta-strip-item">
+          <span class="strip-label">ROLE / SCOPE</span>
+          <span class="strip-val">Solo Developer · Extension Architecture</span>
+        </div>
+        <div class="meta-strip-item">
+          <span class="strip-label">TECH STACK</span>
+          <span class="strip-val">JavaScript, WebExtensions API, HTML/CSS</span>
+        </div>
+        <div class="meta-strip-item">
+          <span class="strip-label">STATUS</span>
+          <span class="strip-val">Functional Release on GitHub</span>
+        </div>
+      </div>
+    </header>
+
+    <section class="project-section">
+      <h2 class="project-section-heading">Overview</h2>
+      <div class="project-prose">
+        <p>
+          Most video platforms offer rigid playback speed presets (e.g. 1.25x, 1.5x, 2x) or bury speed toggles inside multiple nested menus. 
+          When studying lectures or reviewing recordings, students and professionals often need micro-adjustments (like 1.15x or 2.3x) without interrupting their workflow.
+        </p>
+        <p>
+          The Video Speed Control Extension was built to solve this problem. It injects a non-intrusive content script that directly interfaces 
+          with the HTML5 <code>&lt;video&gt;</code> DOM element across any website, offering fluid hotkey speed increments, instant reset, and persistent speed memory.
+        </p>
+      </div>
+    </section>
+
+    <section class="project-section">
+      <h2 class="project-section-heading">Key Features</h2>
+      <div class="project-features-grid">
+        <div class="project-feature-card">
+          <div class="feature-card-header">
+            <span class="feature-icon">⚡</span>
+            <h3 class="feature-title">Granular Micro-Increments</h3>
+          </div>
+          <p class="feature-desc">
+            Adjust playback speed in 0.1x steps (up to 16x) with zero latency, providing far greater precision than native player presets.
+          </p>
+        </div>
+
+        <div class="project-feature-card">
+          <div class="feature-card-header">
+            <span class="feature-icon">⌨</span>
+            <h3 class="feature-title">Customizable Hotkeys</h3>
+          </div>
+          <p class="feature-desc">
+            Quick keyboard shortcuts to increase, decrease, or toggle back to 1.0x normal speed without touching the mouse.
+          </p>
+        </div>
+
+        <div class="project-feature-card">
+          <div class="feature-card-header">
+            <span class="feature-icon">🌐</span>
+            <h3 class="feature-title">Universal Site Compatibility</h3>
+          </div>
+          <p class="feature-desc">
+            Functions seamlessly across YouTube, educational portals, streaming sites, and any HTML5 video tag.
+          </p>
+        </div>
+
+        <div class="project-feature-card">
+          <div class="feature-card-header">
+            <span class="feature-icon">🪶</span>
+            <h3 class="feature-title">Lightweight Footprint</h3>
+          </div>
+          <p class="feature-desc">
+            Written in clean vanilla JavaScript with zero third-party dependencies, preserving browser memory and battery life.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="project-section">
+      <h2 class="project-section-heading">Interface &amp; Preview</h2>
+      <div class="project-media-container">
+        <div class="project-screenshot-placeholder">
+          <div class="screenshot-box">
+            <span class="shot-icon">🧩</span>
+            <p class="shot-title">Extension Interface Preview</p>
+            <p class="shot-sub">Screenshots will appear here once added to <code>assets/projects/video-speed-control/</code></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="project-section">
+      <h2 class="project-section-heading">Source Code &amp; Repository</h2>
+      <div class="project-links-panel">
+        <p class="links-intro">Complete extension source code, manifest, and installation guide:</p>
+        <div class="links-actions">
+          <a href="https://github.com/OPLUCIFER1405/video-speed-control-extension" class="btn btn-primary" target="_blank" rel="noopener noreferrer">
+            <span>GitHub Repository</span>
+            <span class="btn-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a href="../index.html#projects" class="btn btn-secondary">
+            <span>← Back to All Projects</span>
+          </a>
+        </div>
+        <p class="repo-note">
+          <span class="note-dot"></span>
+          <span>Verified active repository: <code>OPLUCIFER1405/video-speed-control-extension</code></span>
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer project-page-footer">
+    <div class="footer-container">
+      <p class="footer-copy">© Gaurang Jalnapurkar · VIT Pune</p>
+      <p class="footer-meta"><a href="../index.html" class="text-link">← Back to Portfolio</a></p>
+    </div>
+  </footer>
+
+</body>
+</html>
+

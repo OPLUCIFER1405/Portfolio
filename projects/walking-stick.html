@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Walking Stick for Visually Impaired with Voice Warning | Gaurang Jalnapurkar</title>
+  <meta name="description" content="Smart Walking Stick for Visually Impaired with Voice Warning Through Bone Conduction Earpiece — Engineering research project at VIT Pune by Naren Kate, Gaurang Jalnapurkar, Jalaj Lohiya, Vedant Jalnapurkar, and Virendra Jejurikar.">
+
+  <script>
+    try {
+      const savedTheme = localStorage.getItem('portfolio-theme');
+      if (savedTheme) document.documentElement.setAttribute('data-theme', savedTheme);
+    } catch (e) {}
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../style.css">
+  <script src="../script.js" defer></script>
+</head>
+<body class="project-page-body">
+
+  <div class="scroll-progress-bar" id="scrollProgressBar" aria-hidden="true"></div>
+
+  <header class="top-header">
+    <a href="../index.html#projects" class="brand-logo" aria-label="Back to portfolio home">
+      <span class="logo-symbol">←</span>
+      <span class="logo-text">Back to Projects</span>
+    </a>
+
+    <div class="header-controls">
+      <button class="theme-toggle-btn" id="themeToggleBtn" type="button" aria-label="Switch theme" title="Toggle theme">
+        <span class="theme-icon" aria-hidden="true">☼</span>
+        <span class="theme-label">Theme</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="project-detail-container">
+
+    <header class="project-header">
+      <div class="project-header-meta">
+        <span class="project-category-tag">ASSISTIVE TECH · RESEARCH &amp; EMBEDDED SYSTEMS</span>
+        <span class="skill-badge badge-built">Completed Semester Project</span>
+      </div>
+
+      <h1 class="project-main-title">Walking Stick for Visually Impaired with Voice Warning Through Bone Conduction Earpiece</h1>
+      <p class="project-tagline">
+        An engineering research project combining ultrasonic obstacle detection, Arduino Uno processing, Bluetooth telemetry, 
+        and bone-conduction voice alerts to protect situational awareness.
+      </p>
+
+      <!-- Authors & Institution Info -->
+      <div class="project-authors-strip">
+        <p class="authors-names">
+          <strong>Authors:</strong> Naren Kate, Gaurang Jalnapurkar, Jalaj Lohiya, Vedant Jalnapurkar, Virendra Jejurikar
+        </p>
+        <p class="authors-dept">
+          Department of Engineering, Sciences and Humanities (DESH) · Vishwakarma Institute of Technology (VIT), Pune
+        </p>
+      </div>
+
+      <div class="project-meta-strip">
+        <div class="meta-strip-item">
+          <span class="strip-label">HARDWARE CORE</span>
+          <span class="strip-val">Arduino Uno, HC-SR04, HC-05</span>
+        </div>
+        <div class="meta-strip-item">
+          <span class="strip-label">AUDIO MECHANISM</span>
+          <span class="strip-val">Bone Conduction (Open-Ear)</span>
+        </div>
+        <div class="meta-strip-item">
+          <span class="strip-label">COMMUNICATION</span>
+          <span class="strip-val">Bluetooth $\rightarrow$ Mobile TTS</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Abstract Section -->
+    <section class="project-section">
+      <h2 class="project-section-heading">Abstract</h2>
+      <div class="project-prose">
+        <p>
+          Visual impairment significantly affects independent mobility and personal safety. Traditional walking sticks 
+          only provide tactile feedback after physical contact occurs and cannot warn users about impending obstacles ahead of time.
+        </p>
+        <p>
+          This paper presents a smart walking stick designed to assist visually impaired individuals by offering real-time 
+          voice warnings through bone conduction technology. The system uses an ultrasonic sensor to detect obstacles, 
+          an Arduino Uno microcontroller to process distance information, and an HC-05 Bluetooth module for wireless communication. 
+          When an obstacle is detected within a set threshold distance, warning messages are sent to a mobile device, which converts 
+          the text into speech. This speech is heard through a bone conduction earpiece. This method helps users stay aware of 
+          obstacles while keeping their ears free to hear surrounding ambient sounds.
+        </p>
+      </div>
+    </section>
+
+    <!-- The Core Problem Solved: Why Bone Conduction? -->
+    <section class="project-section">
+      <h2 class="project-section-heading">The Critical Engineering Insight: Why Bone Conduction?</h2>
+      <div class="project-prose">
+        <p>
+          Many existing electronic walking aids rely on vibration motors or buzzers. However, vibration feedback gives 
+          minimal qualitative data about obstacles, while buzzers are often inaudible in crowded environments or cause public nuisance.
+        </p>
+        <p>
+          While spoken earphone systems have been tried, standard earphones physically block the wearer's ear canals. For a visually 
+          impaired individual navigating streets, hearing ambient sounds—such as vehicular traffic, pedestrian footfalls, and acoustic 
+          reverberations—is absolutely critical for survival.
+        </p>
+        <p>
+          <strong>Bone conduction technology transmits acoustic vibrations directly through the skull bones to the inner ear (cochlea)</strong>, 
+          bypassing the eardrum entirely. This keeps the user's ear canals completely open to environmental sounds while delivering 
+          clear, unambiguous vocal warnings.
+        </p>
+      </div>
+    </section>
+
+    <!-- Hardware Prototype & Diagram Gallery -->
+    <section class="project-section">
+      <h2 class="project-section-heading">Hardware Prototype &amp; System Architecture</h2>
+      <div class="project-gallery-grid">
+        <figure class="gallery-card">
+          <img 
+            src="../assets/projects/walking-stick/walking-stick-photo-1.jpeg" 
+            alt="Physical prototype of the smart walking stick system with sensors and controller"
+            loading="lazy"
+          >
+          <figcaption class="gallery-caption">
+            <strong>Physical Prototype:</strong> Integrated ultrasonic sensor mount, Arduino controller housing, and Bluetooth communication unit.
+          </figcaption>
+        </figure>
+
+        <figure class="gallery-card">
+          <img 
+            src="../assets/projects/walking-stick/walking-stick-block-diagram.png" 
+            alt="Block diagram of the smart walking stick system: Ultrasonic Sensor -> Arduino UNO -> Bluetooth Module HC-05 -> Mobile Device Text-to-Speech -> Bone Conduction Earpiece"
+            loading="lazy"
+            style="object-fit: contain; background: #ffffff; padding: 1.5rem;"
+          >
+          <figcaption class="gallery-caption">
+            <strong>System Flow (Fig. 1):</strong> Signal routing from HC-SR04 through Arduino Uno and Bluetooth to mobile TTS and bone conduction.
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Video Demonstration -->
+    <section class="project-section">
+      <h2 class="project-section-heading">Project Demonstration Video</h2>
+      <div class="project-prose">
+        <p>
+          Live testing demo showing obstacle proximity detection, real-time Bluetooth telemetry, and bone conduction audio warning response:
+        </p>
+      </div>
+      <div class="project-video-wrapper">
+        <video controls playsinline preload="metadata" poster="../assets/projects/walking-stick/walking-stick-photo-1.jpeg">
+          <source src="../assets/projects/walking-stick/walking-stick-demo.mp4" type="video/mp4">
+          <p>Your browser does not support HTML5 video. Drop <code>walking-stick-demo.mp4</code> into <code>assets/projects/walking-stick/</code> to play.</p>
+        </video>
+      </div>
+    </section>
+
+    <!-- Methodology & Step-by-Step Pipeline -->
+    <section class="project-section">
+      <h2 class="project-section-heading">Methodology &amp; Signal Flow</h2>
+      <div class="project-features-grid">
+        <div class="project-feature-card">
+          <div class="feature-card-header">
+            <span class="feature-icon">1</span>
+            <h3 class="feature-title">Ultrasonic Sensing (HC-SR04)</h3>
+          </div>
+          <p class="feature-desc">
+            The sensor emits high-frequency sound pulses into the path of travel and captures the reflected echoes from nearby obstacles.
+          </p>
+        </div>
+
+        <div class="project-feature-card">
+          <div class="feature-card-header">
+            <span class="feature-icon">2</span>
+            <h3 class="feature-title">Arduino Uno Processing</h3>
+          </div>
+          <p class="feature-desc">
+            The microcontroller calculates distance based on echo time-of-flight and evaluates it against predefined safety thresholds.
+          </p>
+        </div>
+
+        <div class="project-feature-card">
+          <div class="feature-card-header">
+            <span class="feature-icon">3</span>
+            <h3 class="feature-title">Bluetooth Telemetry (HC-05)</h3>
+          </div>
+          <p class="feature-desc">
+            When an obstacle falls within the safety boundary, warning codes are transmitted via serial Bluetooth to the user's mobile device.
+          </p>
+        </div>
+
+        <div class="project-feature-card">
+          <div class="feature-card-header">
+            <span class="feature-icon">4</span>
+            <h3 class="feature-title">TTS &amp; Bone Conduction</h3>
+          </div>
+          <p class="feature-desc">
+            The mobile device converts warning text into spoken speech, transmitted seamlessly to the bone-conduction earpiece.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Results & Future Scope -->
+    <section class="project-section">
+      <h2 class="project-section-heading">Results &amp; Future Scope</h2>
+      <div class="project-prose">
+        <p>
+          The system was rigorously tested in indoor and controlled outdoor settings. The ultrasonic sensor maintained reliable 
+          detection within the set range, while the HC-05 Bluetooth link remained stable with zero noticeable latency in voice dispatch. 
+          Feedback confirmed that users were able to hear obstacle cues clearly without losing situational awareness of their surroundings.
+        </p>
+        <p>
+          <strong>Future Enhancements:</strong>
+        </p>
+        <ul>
+          <li><strong>Multi-Sensor Array:</strong> Integrating multiple ultrasonic sensors to expand coverage to head and knee levels.</li>
+          <li><strong>GPS Navigation:</strong> Adding turn-by-turn waypoint guidance for unfamiliar routes.</li>
+          <li><strong>Dedicated Mobile App:</strong> Providing customizable sensitivity levels, voice pitch selection, and emergency SOS alerts.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Research Paper Download Panel -->
+    <section class="project-section">
+      <h2 class="project-section-heading">Research Paper &amp; Documentation</h2>
+      <div class="project-links-panel">
+        <p class="links-intro">
+          The complete academic paper, methodology, and references are available for review:
+        </p>
+        <div class="links-actions">
+          <!-- Direct download of paper document -->
+          <a href="../assets/documents/walking-stick-paper.docx" class="btn btn-primary" download>
+            <span>Download Research Paper (.docx)</span>
+            <span class="btn-arrow" aria-hidden="true">↓</span>
+          </a>
+          <a href="../index.html#projects" class="btn btn-secondary">
+            <span>← Back to All Projects</span>
+          </a>
+        </div>
+        <p class="repo-note">
+          <span class="note-dot"></span>
+          <span>VIT Pune DESH Semester Project · Authors: Naren Kate, Gaurang Jalnapurkar, Jalaj Lohiya, Vedant Jalnapurkar, Virendra Jejurikar</span>
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer project-page-footer">
+    <div class="footer-container">
+      <p class="footer-copy">© Gaurang Jalnapurkar · VIT Pune</p>
+      <p class="footer-meta"><a href="../index.html" class="text-link">← Back to Portfolio</a></p>
+    </div>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Adaptive Directional Audio Beam Speaker | Gaurang Jalnapurkar</title>
+  <meta name="description" content="Adaptive Directional Audio Beam Speaker (Personal Sound Spotlight) — Research paper and embedded hardware implementation at VIT Pune by Dr. Ajay Talele, Gaurang Jalnapurkar, Jalaj Lohiya, Vedant Jalnapurkar, and Virendra Jejurikar.">
+
+  <script>
+    try {
+      const savedTheme = localStorage.getItem('portfolio-theme');
+      if (savedTheme) document.documentElement.setAttribute('data-theme', savedTheme);
+    } catch (e) {}
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../style.css">
+  <script src="../script.js" defer></script>
+</head>
+<body class="project-page-body">
+
+  <div class="scroll-progress-bar" id="scrollProgressBar" aria-hidden="true"></div>
+
+  <header class="top-header">
+    <a href="../index.html#projects" class="brand-logo" aria-label="Back to portfolio home">
+      <span class="logo-symbol">←</span>
+      <span class="logo-text">Back to Projects</span>
+    </a>
+
+    <div class="header-controls">
+      <button class="theme-toggle-btn" id="themeToggleBtn" type="button" aria-label="Switch theme" title="Toggle theme">
+        <span class="theme-icon" aria-hidden="true">☼</span>
+        <span class="theme-label">Theme</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="project-detail-container">
+
+    <header class="project-header">
+      <div class="project-header-meta">
+        <span class="project-category-tag">RESEARCH PAPER · EMBEDDED ACOUSTICS</span>
+        <span class="skill-badge badge-built">Research Project</span>
+      </div>
+
+      <h1 class="project-main-title">Adaptive Directional Audio Beam Speaker (Personal Sound Spotlight)</h1>
+      <p class="project-tagline">
+        An embedded hardware implementation of parametric acoustic arrays, modulating audio onto a 40 kHz ultrasonic carrier 
+        for tightly collimated personal sound delivery through air self-demodulation.
+      </p>
+
+      <!-- Authors & Faculty Guide Strip -->
+      <div class="project-authors-strip">
+        <p class="authors-names">
+          <strong>Faculty Guide &amp; Authors:</strong> Dr. Ajay Talele, Gaurang Balkrishna Jalnapurkar, Jalaj Girish Lohiya, Vedant Prasad Jalnapurkar, Virendra Jejurikar
+        </p>
+        <p class="authors-dept">
+          Department of Electronics and Telecommunication · Vishwakarma Institute of Technology (VIT), Pune, Maharashtra, India
+        </p>
+      </div>
+
+      <div class="project-meta-strip">
+        <div class="meta-strip-item">
+          <span class="strip-label">CARRIER FREQUENCY</span>
+          <span class="strip-val">40 kHz Hardware PWM</span>
+        </div>
+        <div class="meta-strip-item">
+          <span class="strip-label">ACOUSTIC ARRAY</span>
+          <span class="strip-val">16 Transducers (4×4 Grid)</span>
+        </div>
+        <div class="meta-strip-item">
+          <span class="strip-label">CORE PRINCIPLE</span>
+          <span class="strip-val">Parametric Array Self-Demodulation</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Abstract Section -->
+    <section class="project-section">
+      <h2 class="project-section-heading">Abstract</h2>
+      <div class="project-prose">
+        <p>
+          A conventional loudspeaker radiates sound in all directions simultaneously, which is a persistent limitation in shared environments. 
+          Omnidirectional radiation contributes to noise pollution and interferes with the ability of nearby listeners to perceive other audio sources clearly.
+        </p>
+        <p>
+          This paper presents the design of an <strong>Adaptive Directional Audio Beam Speaker</strong> that addresses this limitation by modulating 
+          audio onto a 40 kHz ultrasonic carrier rather than broadcasting it directly. An ESP32 microcontroller generates a stable 40 kHz signal 
+          using its hardware pulse-width modulation (PWM) peripheral, and this carrier is amplitude-modulated with the source audio signal. 
+          A 16-transducer array, driven through a transistor amplification stage, converts the modulated signal into a collimated acoustic beam.
+        </p>
+        <p>
+          Because air exhibits nonlinear acoustic behavior at sufficient sound pressure levels, the modulated ultrasonic beam self-demodulates 
+          as it propagates, producing audible sound only along the beam's direct path. This paper documents an open, embedded-hardware approach 
+          to directional audio applicable to museums, retail kiosks, personal listening zones, and hospitals where acoustic containment is required.
+        </p>
+      </div>
+    </section>
+
+    <!-- Theoretical Foundation -->
+    <section class="project-section">
+      <h2 class="project-section-heading">Theoretical Foundation: The Parametric Acoustic Array</h2>
+      <div class="project-prose">
+        <p>
+          The theoretical foundation for parametric acoustic arrays originates with Westervelt (1963) and Berktay (1965), who demonstrated 
+          that high-intensity ultrasonic beams interact non-linearly within the propagation medium (air).
+        </p>
+        <p>
+          When an ultrasonic carrier is modulated by audio frequencies and radiated at high sound pressure, air itself acts as an acoustic demodulator. 
+          The audible sound is synthesized along the tight path of the ultrasonic column, creating an acoustic "sound spotlight" with minimal lateral spillage.
+        </p>
+      </div>
+    </section>
+
+    <!-- Signal Chain & System Architecture -->
+    <section class="project-section">
+      <h2 class="project-section-heading">System Signal Path &amp; Architecture</h2>
+      <div class="project-features-grid">
+        <div class="project-feature-card">
+          <div class="feature-card-header">
+            <span class="feature-icon">🎙</span>
+            <h3 class="feature-title">1. Audio Source &amp; Preamp</h3>
+          </div>
+          <p class="feature-desc">
+            Microphone or line input conditioned through a PAM8403 / LM386 audio amplifier to match the dynamic range required for modulation.
+          </p>
+        </div>
+
+        <div class="project-feature-card">
+          <div class="feature-card-header">
+            <span class="feature-icon">📡</span>
+            <h3 class="feature-title">2. ESP32 40 kHz Carrier</h3>
+          </div>
+          <p class="feature-desc">
+            The ESP32 LEDC hardware timer peripheral generates an ultra-stable 40,000 Hz square wave at a 50% duty cycle with zero timing jitter.
+          </p>
+        </div>
+
+        <div class="project-feature-card">
+          <div class="feature-card-header">
+            <span class="feature-icon">〰</span>
+            <h3 class="feature-title">3. Modulation &amp; Driver</h3>
+          </div>
+          <p class="feature-desc">
+            Analog multiplier superimposes audio onto the 40 kHz envelope, stepped up through a 2N2222 transistor or IRLZ44N MOSFET driver stage.
+          </p>
+        </div>
+
+        <div class="project-feature-card">
+          <div class="feature-card-header">
+            <span class="feature-icon">🔊</span>
+            <h3 class="feature-title">4. 16-Transducer 4×4 Grid</h3>
+          </div>
+          <p class="feature-desc">
+            Sixteen piezoelectric transmitters driven strictly in-phase so output wavefronts interfere constructively along the beam axis.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Signal Generation Firmware Code Snippet -->
+    <section class="project-section">
+      <h2 class="project-section-heading">ESP32 Hardware Timer Firmware</h2>
+      <div class="project-prose">
+        <p>
+          To prevent frequency drift caused by multitasking software loops, the 40 kHz carrier is synthesised entirely inside the ESP32's 
+          hardware LEDC (LED Control) peripheral timers:
+        </p>
+        <pre class="project-code-snippet"><code>int pin = 25; // GPIO output pin
+
+void setup() {
+  // Channel 0, 40,000 Hz frequency, 8-bit resolution (0-255)
+  ledcSetup(0, 40000, 8);
+  
+  // Attach channel 0 to physical GPIO pin 25
+  ledcAttachPin(pin, 0);
+  
+  // Set 50% duty cycle (128 / 256) for symmetrical carrier excitation
+  ledcWrite(0, 128);
+}
+
+void loop() {
+  // Carrier maintains hardware-timed 40 kHz oscillation continuously
+}</code></pre>
+      </div>
+    </section>
+
+    <!-- Hardware Prototyping & Bench Setup Photo -->
+    <section class="project-section">
+      <h2 class="project-section-heading">Hardware Prototyping &amp; Bench Setup</h2>
+      <div class="project-media-container">
+        <figure class="gallery-card" style="max-width: 820px; margin: 0 auto;">
+          <img 
+            src="../assets/projects/audio-beam/audio-beam-photo-1.png" 
+            alt="Physical prototype of the Adaptive Directional Audio Beam Speaker hardware bench setup with 16-transducer array and ESP32 driver circuit"
+            loading="lazy"
+            style="width: 100%; height: auto; display: block;"
+          >
+          <figcaption class="gallery-caption">
+            <strong>Bench Hardware Setup:</strong> 16-transducer ultrasonic transmitter array wired in phase with the driver circuit and ESP32 controller.
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Video Demonstration -->
+    <section class="project-section">
+      <h2 class="project-section-heading">Acoustic Beam Demonstration Video</h2>
+      <div class="project-prose">
+        <p>
+          Bench testing demonstration showcasing directional sound propagation and off-axis acoustic isolation from the 16-transducer parametric ultrasonic array:
+        </p>
+      </div>
+      <div class="project-video-wrapper">
+        <video controls playsinline preload="metadata" poster="../assets/projects/audio-beam/audio-beam-photo-1.png">
+          <source src="../assets/projects/audio-beam/audio-beam-demo.mp4" type="video/mp4">
+          <p>Your browser does not support HTML5 video. Drop <code>audio-beam-demo.mp4</code> into <code>assets/projects/audio-beam/</code> to play.</p>
+        </video>
+      </div>
+    </section>
+
+    <!-- Testing Procedures & Objectives -->
+    <section class="project-section">
+      <h2 class="project-section-heading">Measurement &amp; Testing Methodology</h2>
+      <div class="project-features-grid">
+        <div class="project-feature-card">
+          <div class="feature-card-header">
+            <span class="feature-icon">📐</span>
+            <h3 class="feature-title">Angular Directionality</h3>
+          </div>
+          <p class="feature-desc">
+            Sound Pressure Level (SPL) measured on-axis (0°) vs off-axis (45°, 90°) at 1 meter to quantify beam narrowness and side attenuation.
+          </p>
+        </div>
+
+        <div class="project-feature-card">
+          <div class="feature-card-header">
+            <span class="feature-icon">📏</span>
+            <h3 class="feature-title">Distance Decay Profile</h3>
+          </div>
+          <p class="feature-desc">
+            On-axis SPL readings logged at 0.5 m, 1 m, and 2 m to characterize audible beam integrity across typical operational zones.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Research Paper Download Panel -->
+    <section class="project-section">
+      <h2 class="project-section-heading">Research Paper &amp; Documentation</h2>
+      <div class="project-links-panel">
+        <p class="links-intro">
+          The complete academic paper, component schematics, and theoretical acoustic derivations:
+        </p>
+        <div class="links-actions">
+          <a href="../assets/documents/directional-audio-beam-paper.docx" class="btn btn-primary" download>
+            <span>Download Research Paper (.docx)</span>
+            <span class="btn-arrow" aria-hidden="true">↓</span>
+          </a>
+          <a href="../index.html#projects" class="btn btn-secondary">
+            <span>← Back to All Projects</span>
+          </a>
+        </div>
+        <p class="repo-note">
+          <span class="note-dot"></span>
+          <span>Department of E&amp;TC · Vishwakarma Institute of Technology (VIT), Pune · Guided by Dr. Ajay Talele</span>
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer project-page-footer">
+    <div class="footer-container">
+      <p class="footer-copy">© Gaurang Jalnapurkar · VIT Pune</p>
+      <p class="footer-meta"><a href="../index.html" class="text-link">← Back to Portfolio</a></p>
+    </div>
+  </footer>
+
+</body>
+</html>

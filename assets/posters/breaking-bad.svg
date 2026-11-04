@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg-bb" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#121a14" />
+      <stop offset="100%" stop-color="#0a0f0b" />
+    </linearGradient>
+  </defs>
+  <rect width="400" height="600" fill="url(#bg-bb)" />
+  <rect x="20" y="20" width="360" height="560" fill="none" stroke="#233827" stroke-width="1.5" />
+  
+  <!-- Periodic Table Motif Br & Ba -->
+  <g transform="translate(130, 200)">
+    <rect x="-45" y="-45" width="90" height="90" fill="#1e3e29" stroke="#35a153" stroke-width="2.5" rx="6" />
+    <text x="-32" y="-22" font-family="'IBM Plex Mono', monospace" font-size="11" fill="#75cf8e">35</text>
+    <text x="0" y="16" font-family="'DM Serif Display', serif" font-size="44" fill="#F5F3ED" text-anchor="middle">Br</text>
+    <text x="0" y="34" font-family="'IBM Plex Mono', monospace" font-size="8" fill="#a4e5b5" text-anchor="middle">79.904</text>
+  </g>
+
+  <g transform="translate(270, 200)">
+    <rect x="-45" y="-45" width="90" height="90" fill="#1e3e29" stroke="#35a153" stroke-width="2.5" rx="6" />
+    <text x="-32" y="-22" font-family="'IBM Plex Mono', monospace" font-size="11" fill="#75cf8e">56</text>
+    <text x="0" y="16" font-family="'DM Serif Display', serif" font-size="44" fill="#F5F3ED" text-anchor="middle">Ba</text>
+    <text x="0" y="34" font-family="'IBM Plex Mono', monospace" font-size="8" fill="#a4e5b5" text-anchor="middle">137.33</text>
+  </g>
+
+  <!-- Typography -->
+  <text x="200" y="360" font-family="'DM Serif Display', Georgia, serif" font-size="36" fill="#F5F3ED" text-anchor="middle" letter-spacing="4">BREAKING BAD</text>
+  <text x="200" y="395" font-family="'IBM Plex Mono', monospace" font-size="11" fill="#D5A45F" text-anchor="middle" letter-spacing="4">CRIME THRILLER · 5 SEASONS</text>
+  
+  <line x1="160" y1="420" x2="240" y2="420" stroke="#41413B" stroke-width="1" />
+  
+  <text x="200" y="465" font-family="'Manrope', sans-serif" font-size="12" fill="#AAA89F" text-anchor="middle" font-style="italic">
+    "I am not in danger, Skyler.
+  </text>
+  <text x="200" y="485" font-family="'Manrope', sans-serif" font-size="12" fill="#AAA89F" text-anchor="middle" font-style="italic">
+    I am the danger."
+  </text>
+  
+  <text x="200" y="545" font-family="'IBM Plex Mono', monospace" font-size="10" fill="#58564F" text-anchor="middle">
+    ALBUQUERQUE, NEW MEXICO
+  </text>
+</svg>

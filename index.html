@@ -1,0 +1,1210 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gaurang Jalnapurkar | Portfolio</title>
+  <meta name="description"
+    content="Portfolio of Gaurang Jalnapurkar — Second-year Electronics and Telecommunication Engineering student at VIT Pune. Building software and hardware projects with Python, PySide6, C++, and ESP32.">
+
+  <!-- Immediate theme application script (prevents flash of wrong theme before page paint) -->
+  <script>
+    try {
+      const savedTheme = localStorage.getItem('portfolio-theme');
+      if (savedTheme) {
+        document.documentElement.setAttribute('data-theme', savedTheme);
+      }
+    } catch (e) {
+      /* Fallback gracefully if localStorage is unavailable */
+    }
+  </script>
+
+  <!-- Google Fonts: DM Serif Display (headings), Manrope (body/UI), IBM Plex Mono (technical/eyebrows) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+
+  <!-- Top Scroll Progress Indicator (PRD Section 5: 3-4px height, amber accent, fills left-to-right) -->
+  <div class="scroll-progress-bar" id="scrollProgressBar" aria-hidden="true"></div>
+
+  <!-- Top Utility Header (Wordmark, Theme Switcher, and Mobile Menu Toggle) -->
+  <header class="top-header">
+    <a href="#hero" class="brand-logo" aria-label="Gaurang Jalnapurkar Home">
+      <span class="logo-symbol">GJ</span>
+      <span class="logo-text">Gaurang Jalnapurkar</span>
+    </a>
+
+    <div class="header-controls">
+      <!-- Theme toggle button (Dark / Light) -->
+      <button class="theme-toggle-btn" id="themeToggleBtn" type="button" aria-label="Switch to light theme"
+        title="Toggle theme">
+        <span class="theme-icon" aria-hidden="true">☼</span>
+        <span class="theme-label">Theme</span>
+      </button>
+
+      <!-- Mobile navigation menu button (visible only on smaller screens) -->
+      <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Toggle navigation menu"
+        aria-expanded="false" aria-controls="sideNav">
+        <span class="menu-bar"></span>
+        <span class="menu-bar"></span>
+        <span class="menu-text sr-only">Menu</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Vertical Side Navigation (PRD Section 5: Fixed/sticky on desktop, active indicator, smooth scroll) -->
+  <nav class="side-nav" id="sideNav" aria-label="Main Navigation">
+    <div class="side-nav-inner">
+      <a href="#hero" class="nav-item active" data-section="hero">
+        <span class="nav-indicator"></span>
+        <span class="nav-text">Home</span>
+      </a>
+      <a href="#about" class="nav-item" data-section="about">
+        <span class="nav-indicator"></span>
+        <span class="nav-text">About</span>
+      </a>
+      <a href="#skills" class="nav-item" data-section="skills">
+        <span class="nav-indicator"></span>
+        <span class="nav-text">Skills</span>
+      </a>
+      <a href="#projects" class="nav-item" data-section="projects">
+        <span class="nav-indicator"></span>
+        <span class="nav-text">Projects</span>
+      </a>
+      <a href="#experience" class="nav-item" data-section="experience">
+        <span class="nav-indicator"></span>
+        <span class="nav-text">Experience</span>
+      </a>
+      <a href="#beyond" class="nav-item" data-section="beyond">
+        <span class="nav-indicator"></span>
+        <span class="nav-text">Beyond</span>
+      </a>
+      <a href="#little-things" class="nav-item" data-section="little-things">
+        <span class="nav-indicator"></span>
+        <span class="nav-text">Little Things</span>
+      </a>
+      <a href="#contact" class="nav-item" data-section="contact">
+        <span class="nav-indicator"></span>
+        <span class="nav-text">Contact</span>
+      </a>
+    </div>
+  </nav>
+
+  <!-- Main Content Wrapper -->
+  <main class="page-content" id="mainContent">
+
+    <!-- ========================================================
+         SECTION 1: HERO SECTION
+         Balanced editorial composition with seamless portrait blend
+         ======================================================== -->
+    <section class="hero-section" id="hero">
+      <div class="hero-container">
+
+        <!-- Editorial Typography and Introduction -->
+        <div class="hero-text-content">
+          <p class="hero-eyebrow">HELLO, I'M</p>
+
+          <h1 class="hero-title">
+            <span class="name-line">Gaurang</span>
+            <span class="name-line name-accent">Jalnapurkar</span>
+          </h1>
+
+          <h2 class="hero-tagline">
+            Curious by nature.<br>
+            Learning by building.
+          </h2>
+
+          <p class="hero-description">
+            Electronics and Telecommunication student at VIT Pune,
+            exploring technology through ideas, experiments and projects.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn-primary">
+              <span>Explore My Work</span>
+              <span class="btn-arrow" aria-hidden="true">↗</span>
+            </a>
+            <a href="#contact" class="btn btn-secondary">
+              <span>Get in Touch</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Seamless Integrated Portrait Composition -->
+        <div class="hero-portrait-container">
+          <div class="portrait-ambient-glow" aria-hidden="true"></div>
+          <div class="portrait-wrapper">
+            <!-- Background-removed portrait: Place your PNG at assets/portraits/hero-portrait.png -->
+            <img src="assets/portraits/hero-portrait.png" alt="Portrait of Gaurang Jalnapurkar"
+              class="hero-portrait-img" id="heroPortraitImg"
+              onerror="this.onerror=null; this.src='assets/portraits/hero-portrait-placeholder.svg';">
+          </div>
+          <div class="portrait-caption-note" id="portraitNote">
+            <span class="note-dot"></span>
+            <span class="note-text">E&TC · VIT Pune</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Subtle scroll prompt -->
+      <a href="#about" class="hero-scroll-down" aria-label="Scroll to about section">
+        <span class="scroll-label">Scroll to explore</span>
+        <span class="scroll-arrow" aria-hidden="true">↓</span>
+      </a>
+    </section>
+
+    <!-- ========================================================
+         SECTION 2: ABOUT ME
+         Conversational, honest, and personal narrative
+         ======================================================== -->
+    <section class="section-container about-section reveal" id="about">
+      <div class="section-header">
+        <span class="section-number">02</span>
+        <h2 class="section-title">About Me</h2>
+      </div>
+
+      <div class="about-grid">
+        <!-- Main editorial narrative (PRD Section 2) -->
+        <div class="about-prose">
+          <p class="about-lead">
+            I'm a second-year Electronics and Telecommunication Engineering student at VIT Pune, curious about
+            technology and how things work.
+          </p>
+          <p>
+            I enjoy exploring different areas of technology, building projects, and understanding how ideas move from
+            concepts to working solutions. Whether it's experimenting with electronics or developing software, I like
+            learning by doing—even when that means making mistakes and figuring things out along the way.
+          </p>
+          <p>
+            Outside academics, I enjoy gaming, listening to music, and watching films and series. I've also been
+            experimenting with areas like video editing and the startup ecosystem, simply to discover new things and
+            broaden my perspective.
+          </p>
+          <p class="about-conclusion">
+            I'm still figuring out where I want to go, and that's what makes the journey interesting. This portfolio is
+            a snapshot of what I've built, what I'm learning, and what I'm curious about.
+          </p>
+        </div>
+
+        <!-- Contextual metadata sidebar (grounded facts, no fabricated stats) -->
+        <aside class="about-meta-panel" aria-label="At a glance">
+          <div class="meta-item">
+            <span class="meta-label">CURRENT PURSUIT</span>
+            <span class="meta-value">B.Tech in Electronics &amp; Telecommunication</span>
+            <span class="meta-sub">Second Year · VIT Pune</span>
+          </div>
+
+          <div class="meta-item">
+            <span class="meta-label">CORE APPROACH</span>
+            <span class="meta-value">Learning by Building</span>
+            <span class="meta-sub">Hands-on experimentation &amp; rapid prototyping</span>
+          </div>
+
+          <div class="meta-item">
+            <span class="meta-label">ACTIVE ROLE</span>
+            <span class="meta-value">Domain Coordinator</span>
+            <span class="meta-sub">Startup Connect · V-EDC, VIT Pune</span>
+          </div>
+
+          <div class="meta-item">
+            <span class="meta-label">LOCATION &amp; BASE</span>
+            <span class="meta-value">Pune, Maharashtra, India</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ========================================================
+         SECTION 3: THINGS I'M WORKING WITH
+         Individual skill cards matching user's reference image
+         Integrated with Graphite & Amber theme and live filtering
+         ======================================================== -->
+    <section class="section-container skills-section reveal" id="skills">
+      <div class="section-header">
+        <span class="section-number">03</span>
+        <h2 class="section-title">Things I'm Working With</h2>
+      </div>
+
+      <div class="skills-intro">
+        <p class="skills-description">
+          A transparent breakdown of technologies, tools, and areas of engineering.
+          Each card details real project application or current learning direction.
+        </p>
+
+        <!-- Interactive Filter Tabs -->
+        <div class="skills-filter-bar" role="tablist" aria-label="Filter skills by status">
+          <button class="filter-btn active" data-filter="all" role="tab" aria-selected="true">
+            <span class="filter-dot"></span> All <span class="filter-count">20</span>
+          </button>
+          <button class="filter-btn" data-filter="built" role="tab" aria-selected="false">
+            <span class="filter-dot filter-dot-built"></span> Built <span class="filter-count">10</span>
+          </button>
+          <button class="filter-btn" data-filter="learning" role="tab" aria-selected="false">
+            <span class="filter-dot filter-dot-learning"></span> Learning <span class="filter-count">3</span>
+          </button>
+          <button class="filter-btn" data-filter="exploring" role="tab" aria-selected="false">
+            <span class="filter-dot filter-dot-exploring"></span> Exploring <span class="filter-count">7</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Skills Individual Cards Grid (4 columns on desktop, matching reference design) -->
+      <div class="skills-cards-grid" id="skillsGrid">
+
+        <!-- Card 1: Python -->
+        <article class="skill-card" data-status="built">
+          <div class="skill-card-header">
+            <h3 class="skill-card-title">Python</h3>
+            <span class="skill-badge badge-built">Built</span>
+          </div>
+          <p class="skill-card-desc">
+            Core language for calculation engines (NovaCalc AST parser), scripts, desktop logic, and data handling.
+          </p>
+        </article>
+
+        <!-- Card 2: C Programming -->
+        <article class="skill-card" data-status="learning">
+          <div class="skill-card-header">
+            <h3 class="skill-card-title">C Programming</h3>
+            <span class="skill-badge badge-learning">Learning</span>
+          </div>
+          <p class="skill-card-desc">
+            College coursework — pointers, dynamic memory allocation, data structures, and low-level problem solving.
+          </p>
+        </article>
+
+        <!-- Card 3: C++ -->
+        <article class="skill-card" data-status="built">
+          <div class="skill-card-header">
+            <h3 class="skill-card-title">C++</h3>
+            <span class="skill-badge badge-built">Built</span>
+          </div>
+          <p class="skill-card-desc">
+            OOP fundamentals, course projects, and desktop application engineering in Socially with Qt 6.
+          </p>
+        </article>
+
+        <!-- Card 4: SQL -->
+        <article class="skill-card" data-status="built">
+          <div class="skill-card-header">
+            <h3 class="skill-card-title">SQL</h3>
+            <span class="skill-badge badge-built">Built</span>
+          </div>
+          <p class="skill-card-desc">
+            Relational queries, complex joins, indexing, grouping, and database integration in desktop applications.
+          </p>
+        </article>
+
+        <!-- Card 5: DBMS -->
+        <article class="skill-card" data-status="built">
+          <div class="skill-card-header">
+            <h3 class="skill-card-title">DBMS &amp; MySQL</h3>
+            <span class="skill-badge badge-built">Built</span>
+          </div>
+          <p class="skill-card-desc">
+            MySQL Server architecture, relational integrity, ACID transactions, and Hotel Management System database.
+          </p>
+        </article>
+
+        <!-- Card 6: Database Normalization -->
+        <article class="skill-card" data-status="built">
+          <div class="skill-card-header">
+            <h3 class="skill-card-title">DB Normalization</h3>
+            <span class="skill-badge badge-built">Built</span>
+          </div>
+          <p class="skill-card-desc">
+            1NF–3NF and BCNF schema design practice from coursework to minimize redundancy and prevent anomalies.
+          </p>
+        </article>
+
+        <!-- Card 7: Git & GitHub -->
+        <article class="skill-card" data-status="learning">
+          <div class="skill-card-header">
+            <h3 class="skill-card-title">Git &amp; GitHub</h3>
+            <span class="skill-badge badge-learning">Learning</span>
+          </div>
+          <p class="skill-card-desc">
+            Repositories, commits, branching workflows, GitHub Pages deployment, and collaborative version control.
+          </p>
+        </article>
+
+        <!-- Card 8: DSA -->
+        <article class="skill-card" data-status="learning">
+          <div class="skill-card-header">
+            <h3 class="skill-card-title">DSA</h3>
+            <span class="skill-badge badge-learning">Learning</span>
+          </div>
+          <p class="skill-card-desc">
+            Core DSA coursework — linked lists, stacks, queues, trees, graphs, and algorithmic time complexity.
+          </p>
+        </article>
+
+        <!-- Card 9: HTML, CSS & JS -->
+        <article class="skill-card" data-status="built">
+          <div class="skill-card-header">
+            <h3 class="skill-card-title">HTML, CSS &amp; JS</h3>
+            <span class="skill-badge badge-built">Built</span>
+          </div>
+          <p class="skill-card-desc">
+            Modern CSS Grid/Flexbox, semantic markup, DOM scripting, responsive design, and this personal portfolio.
+          </p>
+        </article>
+
+        <!-- Card 10: PySide6 & Qt 6 -->
+        <article class="skill-card" data-status="built">
+          <div class="skill-card-header">
+            <h3 class="skill-card-title">PySide6 / Qt 6</h3>
+            <span class="skill-badge badge-built">Built</span>
+          </div>
+          <p class="skill-card-desc">
+            Desktop UI architecture, event handling, custom components, timer threads, and Focus.OS ring animation.
+          </p>
+        </article>
+
+        <!-- Card 11: Arduino -->
+        <article class="skill-card" data-status="built">
+          <div class="skill-card-header">
+            <h3 class="skill-card-title">Arduino</h3>
+            <span class="skill-badge badge-built">Built</span>
+          </div>
+          <p class="skill-card-desc">
+            Hardware programming, sensors, OLED display interfacing, buzzer alerts, and intelligent soldering
+            workstation.
+          </p>
+        </article>
+
+        <!-- Card 12: ESP32 -->
+        <article class="skill-card" data-status="built">
+          <div class="skill-card-header">
+            <h3 class="skill-card-title">ESP32</h3>
+            <span class="skill-badge badge-built">Built</span>
+          </div>
+          <p class="skill-card-desc">
+            40 kHz ultrasonic wave generation, signal modulation, PWM experiments, and directional audio speaker
+            testing.
+          </p>
+        </article>
+
+        <!-- Card 13: Circuit Prototyping -->
+        <article class="skill-card" data-status="built">
+          <div class="skill-card-header">
+            <h3 class="skill-card-title">Circuit Prototyping</h3>
+            <span class="skill-badge badge-built">Built</span>
+          </div>
+          <p class="skill-card-desc">
+            Breadboard wiring, sensor calibration, relay switching, power distribution, and bench testing safety.
+          </p>
+        </article>
+
+        <!-- Card 14: ESP8266 -->
+        <article class="skill-card" data-status="exploring">
+          <div class="skill-card-header">
+            <h3 class="skill-card-title">ESP8266</h3>
+            <span class="skill-badge badge-exploring">Exploring</span>
+          </div>
+          <p class="skill-card-desc">
+            Wi-Fi microcontroller experimentation, wireless sensor telemetry, and IoT network integration.
+          </p>
+        </article>
+
+        <!-- Card 15: Full-stack Development -->
+        <article class="skill-card" data-status="exploring">
+          <div class="skill-card-header">
+            <h3 class="skill-card-title">Full-Stack Dev</h3>
+            <span class="skill-badge badge-exploring">Exploring</span>
+          </div>
+          <p class="skill-card-desc">
+            Future learning direction — connecting frontend interfaces to scalable backend APIs and databases.
+          </p>
+        </article>
+
+        <!-- Card 16: AI & Machine Learning -->
+        <article class="skill-card" data-status="exploring">
+          <div class="skill-card-header">
+            <h3 class="skill-card-title">AI &amp; Machine Learning</h3>
+            <span class="skill-badge badge-exploring">Exploring</span>
+          </div>
+          <p class="skill-card-desc">
+            Exploring neural networks, predictive models, data processing pipelines, and AI-assisted workflows.
+          </p>
+        </article>
+
+        <!-- Card 17: Linux & Systems -->
+        <article class="skill-card" data-status="exploring">
+          <div class="skill-card-header">
+            <h3 class="skill-card-title">Linux &amp; Systems</h3>
+            <span class="skill-badge badge-exploring">Exploring</span>
+          </div>
+          <p class="skill-card-desc">
+            Terminal workflows, bash scripting, process management, permissions, and developer environments.
+          </p>
+        </article>
+
+        <!-- Card 18: Cybersecurity -->
+        <article class="skill-card" data-status="exploring">
+          <div class="skill-card-header">
+            <h3 class="skill-card-title">Cybersecurity</h3>
+            <span class="skill-badge badge-exploring">Exploring</span>
+          </div>
+          <p class="skill-card-desc">
+            Network fundamentals, secure coding principles (e.g. AST parsing vs eval), and threat awareness.
+          </p>
+        </article>
+
+        <!-- Card 19: Cloud Computing -->
+        <article class="skill-card" data-status="exploring">
+          <div class="skill-card-header">
+            <h3 class="skill-card-title">Cloud Computing</h3>
+            <span class="skill-badge badge-exploring">Exploring</span>
+          </div>
+          <p class="skill-card-desc">
+            Serverless concepts, cloud infrastructure basics, scalable architecture, and hosting solutions.
+          </p>
+        </article>
+
+        <!-- Card 20: Mobile App Development -->
+        <article class="skill-card" data-status="exploring">
+          <div class="skill-card-header">
+            <h3 class="skill-card-title">App Development</h3>
+            <span class="skill-badge badge-exploring">Exploring</span>
+          </div>
+          <p class="skill-card-desc">
+            Cross-platform mobile concepts, responsive UI adaptation, and native device feature integration.
+          </p>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ========================================================
+         SECTION 4: FEATURED PROJECTS
+         Curated showcase of 7 software and hardware builds
+         ======================================================== -->
+    <section class="section-container projects-section reveal" id="projects">
+      <div class="section-header">
+        <span class="section-number">04</span>
+        <h2 class="section-title">Featured Projects</h2>
+      </div>
+
+      <div class="projects-intro">
+        <p class="projects-description">
+          A curated selection of software applications, electronics experiments, and academic builds.
+          Each project reflects an emphasis on learning by building, secure implementation, and practical engineering.
+        </p>
+      </div>
+
+      <!-- Featured Projects Grid -->
+      <div class="featured-projects-grid">
+
+        <!-- Project 1: NovaCalc (Spotlight Card) -->
+        <article class="project-card project-card--spotlight">
+          <div class="project-card-top">
+            <span class="project-card-category">SOFTWARE · DESKTOP APPLICATION</span>
+            <span class="skill-badge badge-built">Completed Build</span>
+          </div>
+
+          <h3 class="project-card-title">
+            <a href="projects/novacalc.html" class="project-title-link">NovaCalc — Scientific Calculator</a>
+          </h3>
+
+          <p class="project-card-desc">
+            A desktop scientific calculator engineered with Python and PySide6. Features a secure mathematical
+            calculation engine that parses input using Python's Abstract Syntax Tree (AST) instead of risky
+            <code>eval()</code> calls.
+          </p>
+
+          <ul class="project-highlights-list">
+            <li><span>✓</span> AST expression parsing engine</li>
+            <li><span>✓</span> DEG and RAD angle calculation modes</li>
+            <li><span>✓</span> Implicit multiplication support</li>
+            <li><span>✓</span> Factorials, roots, and calculation history</li>
+          </ul>
+
+          <div class="project-card-footer">
+            <div class="project-tech-tags">
+              <span class="tech-tag">Python</span>
+              <span class="tech-tag">PySide6</span>
+              <span class="tech-tag">AST</span>
+            </div>
+            <div class="project-card-actions">
+              <!-- NovaCalc Details Link -->
+              <a href="projects/novacalc.html" class="project-link-primary">
+                <span>View Details</span>
+                <span class="link-arrow" aria-hidden="true">→</span>
+              </a>
+              <!-- GitHub Repo Link -->
+              <a href="https://github.com/OPLUCIFER1405/Novocalc" class="project-link-secondary" target="_blank"
+                rel="noopener noreferrer" title="View NovaCalc on GitHub">
+                <span>GitHub ↗</span>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 2: Focus.OS (Spotlight Card) -->
+        <article class="project-card project-card--spotlight">
+          <div class="project-card-top">
+            <span class="project-card-category">PRODUCTIVITY · DESKTOP GUI</span>
+            <span class="skill-badge badge-built">Completed Build</span>
+          </div>
+
+          <h3 class="project-card-title">
+            <a href="projects/focus-os.html" class="project-title-link">Focus.OS — Pomodoro Application</a>
+          </h3>
+
+          <p class="project-card-desc">
+            A minimalist Pomodoro desktop focus timer developed with Python and PySide6. Features a custom circular ring
+            countdown animation, work/rest session intervals, and a collapsible productivity sidebar.
+          </p>
+
+          <ul class="project-highlights-list">
+            <li><span>✓</span> Focus and break timer threading</li>
+            <li><span>✓</span> Real-time ring progress animation</li>
+            <li><span>✓</span> Modern high-contrast dark GUI</li>
+            <li><span>✓</span> Collapsible control drawer</li>
+          </ul>
+
+          <div class="project-card-footer">
+            <div class="project-tech-tags">
+              <span class="tech-tag">Python</span>
+              <span class="tech-tag">PySide6</span>
+              <span class="tech-tag">Desktop UI</span>
+            </div>
+            <div class="project-card-actions">
+              <a href="projects/focus-os.html" class="project-link-primary">
+                <span>View Details</span>
+                <span class="link-arrow" aria-hidden="true">→</span>
+              </a>
+              <a href="https://github.com/OPLUCIFER1405/Focus.OS" class="project-link-secondary" target="_blank"
+                rel="noopener noreferrer" title="View Focus.OS on GitHub">
+                <span>GitHub ↗</span>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 3: Video Speed Control Extension -->
+        <article class="project-card">
+          <div class="project-card-top">
+            <span class="project-card-category">BROWSER EXTENSION · JAVASCRIPT</span>
+            <span class="skill-badge badge-built">Completed Build</span>
+          </div>
+
+          <h3 class="project-card-title">
+            <a href="projects/video-speed-control-extension.html" class="project-title-link">Video Speed Control
+              Extension</a>
+          </h3>
+
+          <p class="project-card-desc">
+            A browser extension engineered to give users granular, hotkey-driven control over HTML5 video playback
+            speed across streaming sites, with 0.1x micro-increments and zero memory overhead.
+          </p>
+
+          <div class="project-card-footer">
+            <div class="project-tech-tags">
+              <span class="tech-tag">JavaScript</span>
+              <span class="tech-tag">WebExtensions</span>
+              <span class="tech-tag">DOM</span>
+            </div>
+            <div class="project-card-actions">
+              <a href="projects/video-speed-control-extension.html" class="project-link-primary">
+                <span>View Details</span>
+                <span class="link-arrow" aria-hidden="true">→</span>
+              </a>
+              <a href="https://github.com/OPLUCIFER1405/video-speed-control-extension" class="project-link-secondary"
+                target="_blank" rel="noopener noreferrer" title="View Extension on GitHub">
+                <span>GitHub ↗</span>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 4: Directional Audio Beam Speaker -->
+        <article class="project-card">
+          <div class="project-card-top">
+            <span class="project-card-category">ACOUSTICS · RESEARCH PAPER</span>
+            <span class="skill-badge badge-built">Research Project</span>
+          </div>
+
+          <h3 class="project-card-title">
+            <a href="projects/audio-beam-speaker.html" class="project-title-link">Adaptive Directional Audio Beam
+              Speaker</a>
+          </h3>
+
+          <p class="project-card-desc">
+            Parametric acoustics project generating a 40 kHz carrier via ESP32 hardware PWM, modulated and radiated
+            through a 16-transducer array to produce focused sound via nonlinear air self-demodulation.
+          </p>
+
+          <div class="project-card-footer">
+            <div class="project-tech-tags">
+              <span class="tech-tag">ESP32</span>
+              <span class="tech-tag">40 kHz Carrier</span>
+              <span class="tech-tag">16 Transducers</span>
+              <span class="tech-tag">Parametric Array</span>
+            </div>
+            <div class="project-card-actions">
+              <a href="projects/audio-beam-speaker.html" class="project-link-primary">
+                <span>View Paper &amp; Code</span>
+                <span class="link-arrow" aria-hidden="true">→</span>
+              </a>
+              <a href="assets/documents/directional-audio-beam-paper.docx" class="project-link-secondary" download
+                title="Download Paper (.docx)">
+                <span>Paper (.docx) ↗</span>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 5: Intelligent Soldering Assistant -->
+        <article class="project-card">
+          <div class="project-card-top">
+            <span class="project-card-category">EMBEDDED · SAFETY</span>
+            <span class="skill-badge badge-built">Prototype</span>
+          </div>
+
+          <h3 class="project-card-title">
+            <a href="projects/soldering-assistant.html" class="project-title-link">Soldering Assistant Workstation</a>
+          </h3>
+
+          <p class="project-card-desc">
+            An Arduino Nano-powered workstation safety system designed to prevent unattended iron hazards and manage
+            flux
+            fumes with automated relay exhaust fan control, motion sensors, and OLED status telemetry.
+          </p>
+
+          <div class="project-card-footer">
+            <div class="project-tech-tags">
+              <span class="tech-tag">Arduino Nano</span>
+              <span class="tech-tag">Sensors</span>
+              <span class="tech-tag">OLED</span>
+            </div>
+            <div class="project-card-actions">
+              <a href="projects/soldering-assistant.html" class="project-link-primary">
+                <span>View Details</span>
+                <span class="link-arrow" aria-hidden="true">→</span>
+              </a>
+              <a href="#" class="project-link-secondary" data-placeholder="true" target="_blank"
+                rel="noopener noreferrer">
+                <span>GitHub ↗</span>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 6: Walking Stick for Visually Impaired -->
+        <article class="project-card">
+          <div class="project-card-top">
+            <span class="project-card-category">ASSISTIVE TECH · RESEARCH PAPER</span>
+            <span class="skill-badge badge-built">Semester Project</span>
+          </div>
+
+          <h3 class="project-card-title">
+            <a href="projects/walking-stick.html" class="project-title-link">Smart Walking Stick with Bone
+              Conduction</a>
+          </h3>
+
+          <p class="project-card-desc">
+            A research project pairing HC-SR04 ultrasonic range sensing, Arduino Uno processing, HC-05 Bluetooth
+            telemetry,
+            and mobile Text-to-Speech (TTS) with an open-ear bone-conduction earpiece to protect user situational
+            awareness.
+          </p>
+
+          <div class="project-card-footer">
+            <div class="project-tech-tags">
+              <span class="tech-tag">Arduino Uno</span>
+              <span class="tech-tag">HC-SR04</span>
+              <span class="tech-tag">HC-05 Bluetooth</span>
+              <span class="tech-tag">Bone Conduction</span>
+            </div>
+            <div class="project-card-actions">
+              <a href="projects/walking-stick.html" class="project-link-primary">
+                <span>View Paper &amp; Diagram</span>
+                <span class="link-arrow" aria-hidden="true">→</span>
+              </a>
+              <a href="assets/documents/walking-stick-paper.docx" class="project-link-secondary" download
+                title="Download Research Paper">
+                <span>Paper (.docx) ↗</span>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 7: Hotel Management System -->
+        <article class="project-card">
+          <div class="project-card-top">
+            <span class="project-card-category">DESKTOP &amp; RDBMS · RESEARCH PAPER</span>
+            <span class="skill-badge badge-built">Research Project</span>
+          </div>
+
+          <h3 class="project-card-title">
+            <a href="projects/hotel-management.html" class="project-title-link">Hotel Management System</a>
+          </h3>
+
+          <p class="project-card-desc">
+            A desktop management platform built with Python, Tkinter, and MySQL. Features color-coded room status
+            tracking,
+            an interactive GUI calendar, automated billing calculation, and checkout archival into relational tables.
+          </p>
+
+          <div class="project-card-footer">
+            <div class="project-tech-tags">
+              <span class="tech-tag">Python</span>
+              <span class="tech-tag">Tkinter</span>
+              <span class="tech-tag">MySQL</span>
+              <span class="tech-tag">RDBMS</span>
+            </div>
+            <div class="project-card-actions">
+              <a href="projects/hotel-management.html" class="project-link-primary">
+                <span>View Paper &amp; Code</span>
+                <span class="link-arrow" aria-hidden="true">→</span>
+              </a>
+              <a href="projects/hotel-management.html#code-snippet" class="project-link-secondary"
+                title="View Python Code">
+                <span>Source Code ↗</span>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 8: Socially -->
+        <article class="project-card">
+          <div class="project-card-top">
+            <span class="project-card-category">OOP &amp; C++ · COURSEWORK</span>
+            <span class="skill-badge badge-built">Course Project</span>
+          </div>
+
+          <h3 class="project-card-title">
+            <a href="projects/socially.html" class="project-title-link">Socially — Social Networking App</a>
+          </h3>
+
+          <p class="project-card-desc">
+            Desktop-based social networking application developed in C++ using Qt 6 and SQLite. Created for Data
+            Structures and OOPS coursework to demonstrate class architecture, timelines, and embedded storage.
+          </p>
+
+          <div class="project-card-footer">
+            <div class="project-tech-tags">
+              <span class="tech-tag">C++</span>
+              <span class="tech-tag">Qt 6</span>
+              <span class="tech-tag">SQLite</span>
+            </div>
+            <div class="project-card-actions">
+              <a href="projects/socially.html" class="project-link-primary">
+                <span>View Details</span>
+                <span class="link-arrow" aria-hidden="true">→</span>
+              </a>
+              <a href="#" class="project-link-secondary" data-placeholder="true" target="_blank"
+                rel="noopener noreferrer">
+                <span>GitHub ↗</span>
+              </a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ========================================================
+         SECTION 5: EXPERIENCE & ACTIVITIES
+         ======================================================== -->
+    <section class="section-container reveal" id="experience">
+      <div class="section-header">
+        <span class="section-number">05</span>
+        <h2 class="section-title">Experience &amp; Activities</h2>
+      </div>
+
+      <div class="experience-list">
+        <article class="experience-card">
+          <div class="experience-card-header">
+            <div class="experience-role-info">
+              <span class="experience-tag">STUDENT LEADERSHIP · ENTREPRENEURSHIP</span>
+              <h3 class="experience-title">Startup Connect — Domain Coordinator</h3>
+              <p class="experience-org">Vishwakarma Entrepreneurship Development Cell (V-EDC) · VIT Pune</p>
+            </div>
+            <div class="experience-status-badge">
+              <span class="status-indicator-dot"></span>
+              <span>Active Coordinator</span>
+            </div>
+          </div>
+
+          <div class="experience-body">
+            <p>
+              As the coordinator of Startup Connect, I work on reaching out to startups for <strong>Startup
+                Showcase</strong>, our domain's flagship event.
+            </p>
+            <p>
+              The event creates a platform where startups can present what they're building, connect with students and
+              share their journeys. It also gives students an opportunity to discover emerging ideas, understand current
+              innovations and interact with people bringing those ideas to life.
+            </p>
+          </div>
+
+          <div class="experience-focus-areas">
+            <span class="focus-label">FOCUS AREAS</span>
+            <div class="focus-tags">
+              <span class="focus-tag">Startup Outreach</span>
+              <span class="focus-tag">Networking</span>
+              <span class="focus-tag">Event Coordination</span>
+              <span class="focus-tag">Entrepreneurship</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ========================================================
+         SECTION 6: BEYOND THE BUILD
+         ======================================================== -->
+    <section class="section-container reveal" id="beyond">
+      <div class="section-header">
+        <span class="section-number">06</span>
+        <h2 class="section-title">Beyond the Build</h2>
+      </div>
+
+      <p class="section-intro-text">
+        Creative exploration, media experimentation, and personal interests outside engineering coursework.
+      </p>
+
+      <div class="beyond-grid">
+        <!-- Video Editing Column / Card -->
+        <article class="beyond-card beyond-card--video">
+          <div class="beyond-card-header">
+            <div class="beyond-icon-badge">🎬</div>
+            <div>
+              <h3 class="beyond-card-title">Video Editing</h3>
+              <span class="beyond-card-subtitle">Visual pacing, narrative flow &amp; post-production</span>
+            </div>
+          </div>
+          <p class="beyond-card-desc">
+            Exploring editing rhythm, pacing, and visual storytelling through short-form video projects and experimental cuts.
+          </p>
+
+          <div class="reels-links-list">
+            <a href="https://youtu.be/uG8NjpxAiyU" target="_blank" rel="noopener noreferrer" class="reel-link-card">
+              <div class="reel-link-left">
+                <span class="reel-play-icon">▶</span>
+                <div>
+                  <span class="reel-link-title">Reel 01 — Edit Showcase</span>
+                  <span class="reel-link-sub">Watch on YouTube</span>
+                </div>
+              </div>
+              <span class="reel-link-arrow" aria-hidden="true">↗</span>
+            </a>
+
+            <a href="https://youtu.be/xEx0jyL_aXQ" target="_blank" rel="noopener noreferrer" class="reel-link-card">
+              <div class="reel-link-left">
+                <span class="reel-play-icon">▶</span>
+                <div>
+                  <span class="reel-link-title">Reel 02 — Edit Showcase</span>
+                  <span class="reel-link-sub">Watch on YouTube</span>
+                </div>
+              </div>
+              <span class="reel-link-arrow" aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- Gaming & Streaming Card -->
+        <article class="beyond-card beyond-card--gaming">
+          <div class="beyond-card-header">
+            <div class="beyond-icon-badge">🎮</div>
+            <div>
+              <h3 class="beyond-card-title">Gaming &amp; Streaming</h3>
+              <span class="beyond-card-subtitle">Community, mechanics &amp; live broadcasting</span>
+            </div>
+          </div>
+          <p class="beyond-card-desc">
+            Gaming is both a way to decompress and a lens to appreciate interactive system design. I occasionally stream
+            gameplay sessions live on YouTube, focusing on immersive titles and tactical coordination.
+          </p>
+
+          <div class="gaming-channel-panel">
+            <div class="channel-details">
+              <div class="channel-icon">▶</div>
+              <div class="channel-meta">
+                <span class="channel-name">YouTube Gaming Channel</span>
+                <span class="channel-sub">@gaurangjalnapurkar1405</span>
+              </div>
+            </div>
+            <a href="https://www.youtube.com/@gaurangjalnapurkar1405" target="_blank" rel="noopener noreferrer"
+              class="channel-btn">
+              <span>View Channel</span>
+              <span class="btn-arrow" aria-hidden="true">↗</span>
+            </a>
+          </div>
+          <p class="gaming-note">
+            Channel link dedicated to gameplay; academic and technical enquiries are welcomed through direct contacts
+            below.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ========================================================
+         SECTION 7: THE LITTLE THINGS
+         ======================================================== -->
+    <section class="section-container reveal" id="little-things">
+      <div class="section-header">
+        <span class="section-number">07</span>
+        <h2 class="section-title">The Little Things</h2>
+      </div>
+
+      <p class="section-intro-text">
+        Subtle habits, performance metrics, and stories that provide a glimpse into my daily routine and perspective.
+      </p>
+
+      <div class="little-things-grid">
+        <!-- Left Column: Stack of Typing & Music Cards -->
+        <div class="little-col-stack">
+          <!-- Touch Typing Block -->
+          <div class="little-card typing-card">
+            <div class="typing-card-header">
+              <span class="little-eyebrow">KEYBOARD ACCELERATION</span>
+              <h3 class="little-title">Touch Typing</h3>
+              <p class="little-desc">
+                Practicing consistent touch typing on Monkeytype to keep typing speed synced with the pace of programming thought.
+              </p>
+            </div>
+
+            <div class="typing-stats-grid">
+              <div class="typing-stat-item">
+                <div class="stat-value">
+                  <span class="stat-number">84</span>
+                  <span class="stat-unit">WPM</span>
+                </div>
+                <div class="stat-label">60-Second Test</div>
+                <div class="stat-accuracy">97% Accuracy</div>
+              </div>
+
+              <div class="typing-stat-item stat-item--peak">
+                <div class="stat-value">
+                  <span class="stat-number">105</span>
+                  <span class="stat-unit">WPM</span>
+                </div>
+                <div class="stat-label">15-Second Peak</div>
+                <div class="stat-accuracy">100% Accuracy</div>
+              </div>
+            </div>
+
+            <div class="typing-footer">
+              <a href="https://monkeytype.com" target="_blank" rel="noopener noreferrer" class="monkeytype-link">
+                <span>⚡ Practice on Monkeytype</span>
+                <span class="link-arrow" aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Music & Audio Companion Block (Spotify) -->
+          <div class="little-card music-card">
+            <div class="music-card-header">
+              <span class="little-eyebrow">AUDIO COMPANION</span>
+              <h3 class="little-title">Music &amp; Playlists</h3>
+              <p class="little-desc">
+                Soundtracks, instrumental focus rhythms, and eclectic mixes that fuel long engineering and coding sessions.
+              </p>
+            </div>
+
+            <a href="https://open.spotify.com/user/c3zbi036lfmwbxtloggohfzb1?si=e6fee0ac59164cb9" target="_blank" rel="noopener noreferrer" class="spotify-banner" id="spotifyProfileLink" title="View Gaurang's Spotify Profile">
+              <div class="spotify-left">
+                <div class="spotify-icon">♫</div>
+                <div>
+                  <span class="spotify-title">Spotify Profile &amp; Playlists</span>
+                  <span class="spotify-sub">Open Gaurang's Profile in Spotify</span>
+                </div>
+              </div>
+              <span class="spotify-arrow" aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Film & Series Interactive Preview Block -->
+        <div class="little-card cinema-card">
+          <div class="cinema-card-header">
+            <span class="little-eyebrow">CINEMA &amp; SERIES</span>
+            <h3 class="little-title">Stories That Resonate</h3>
+            <p class="little-desc">
+              Hover over or tap any title to view its artwork and memorable quote:
+            </p>
+          </div>
+
+          <div class="cinema-interactive-wrap">
+            <!-- Titles List -->
+            <div class="cinema-list" role="tablist" aria-label="Favorite films and series">
+              <div class="cinema-group-label">SERIES</div>
+
+              <button type="button" class="cinema-item active" data-poster="assets/posters/suits.svg" data-title="Suits"
+                data-tag="Legal Drama · 9 Seasons" role="tab" aria-selected="true">
+                <span class="cinema-item-name">Suits</span>
+                <span class="cinema-item-meta">Gabriel Macht, Patrick J. Adams</span>
+              </button>
+
+              <button type="button" class="cinema-item" data-poster="assets/posters/lucifer.svg" data-title="Lucifer"
+                data-tag="Supernatural / Crime · 6 Seasons" role="tab" aria-selected="false">
+                <span class="cinema-item-name">Lucifer</span>
+                <span class="cinema-item-meta">Tom Ellis, Lauren German</span>
+              </button>
+
+              <button type="button" class="cinema-item" data-poster="assets/posters/breaking-bad.svg"
+                data-title="Breaking Bad" data-tag="Crime Thriller · 5 Seasons" role="tab" aria-selected="false">
+                <span class="cinema-item-name">Breaking Bad</span>
+                <span class="cinema-item-meta">Bryan Cranston, Aaron Paul</span>
+              </button>
+
+              <button type="button" class="cinema-item" data-poster="assets/posters/friends.svg" data-title="Friends"
+                data-tag="Sitcom · 10 Seasons" role="tab" aria-selected="false">
+                <span class="cinema-item-name">Friends</span>
+                <span class="cinema-item-meta">Classic Ensemble Comedy</span>
+              </button>
+
+              <div class="cinema-group-label" style="margin-top: 1rem;">FILMS</div>
+
+              <button type="button" class="cinema-item" data-poster="assets/posters/ready-player-one.svg"
+                data-title="Ready Player One" data-tag="Sci-Fi / Adventure · 2018" role="tab" aria-selected="false">
+                <span class="cinema-item-name">Ready Player One</span>
+                <span class="cinema-item-meta">Dir. Steven Spielberg (2018)</span>
+              </button>
+
+              <button type="button" class="cinema-item" data-poster="assets/posters/a-few-good-men.svg"
+                data-title="A Few Good Men" data-tag="Legal Drama · 1992" role="tab" aria-selected="false">
+                <span class="cinema-item-name">A Few Good Men</span>
+                <span class="cinema-item-meta">Tom Cruise, Jack Nicholson (1992)</span>
+              </button>
+
+              <button type="button" class="cinema-item" data-poster="assets/posters/the-intern.svg"
+                data-title="The Intern" data-tag="Comedy / Drama · 2015" role="tab" aria-selected="false">
+                <span class="cinema-item-name">The Intern</span>
+                <span class="cinema-item-meta">Robert De Niro, Anne Hathaway (2015)</span>
+              </button>
+            </div>
+
+            <!-- Dynamic Poster Preview Window -->
+            <div class="poster-preview-window">
+              <div class="poster-frame">
+                <img id="posterPreviewImg" src="assets/posters/suits.svg" alt="Suits artwork" class="poster-img" />
+              </div>
+              <div class="poster-meta-bar">
+                <span id="posterMetaTitle" class="poster-meta-title">Suits</span>
+                <span id="posterMetaTag" class="poster-meta-tag">Legal Drama · 9 Seasons</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Moctale Profile Link -->
+          <div class="cinema-footer">
+            <a href="https://www.moctale.in/u/OPLUCIFER" target="_blank" rel="noopener noreferrer" class="moctale-link">
+              <span>🍿 View My Watchlist &amp; Reviews on Moctale (@OPLUCIFER)</span>
+              <span class="link-arrow" aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================
+         SECTION 8: CONTACT
+         ======================================================== -->
+    <section class="section-container reveal" id="contact">
+      <div class="section-header">
+        <span class="section-number">08</span>
+        <h2 class="section-title">Get in Touch</h2>
+      </div>
+
+      <div class="contact-card">
+        <div class="contact-header-block">
+          <div class="contact-status-badge">
+            <span class="pulse-indicator"></span>
+            <span>Open for Internships &amp; Engineering Collaborations</span>
+          </div>
+          <h3 class="contact-headline">Let's build something meaningful together.</h3>
+          <p class="contact-subtext">
+            Whether you have an internship opportunity, a project collaboration in mind, or simply want to talk
+            electronics, software, or ideas—my inbox is always open.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <!-- Email Card -->
+          <a href="mailto:gaurang1457@gmail.com" class="contact-method-card">
+            <div class="contact-method-icon">✉</div>
+            <div class="contact-method-content">
+              <span class="contact-method-label">EMAIL DIRECT</span>
+              <span class="contact-method-val">gaurang1457@gmail.com</span>
+            </div>
+            <span class="contact-method-arrow" aria-hidden="true">→</span>
+          </a>
+
+          <!-- LinkedIn Card -->
+          <a href="https://www.linkedin.com/in/gaurang-jalnapurkar-444a4b385" target="_blank" rel="noopener noreferrer"
+            class="contact-method-card">
+            <div class="contact-method-icon">in</div>
+            <div class="contact-method-content">
+              <span class="contact-method-label">LINKEDIN</span>
+              <span class="contact-method-val">Gaurang Jalnapurkar</span>
+            </div>
+            <span class="contact-method-arrow" aria-hidden="true">↗</span>
+          </a>
+
+          <!-- GitHub Card -->
+          <a href="https://github.com/OPLUCIFER1405" target="_blank" rel="noopener noreferrer"
+            class="contact-method-card">
+            <div class="contact-method-icon">⌨</div>
+            <div class="contact-method-content">
+              <span class="contact-method-label">GITHUB ACCOUNT</span>
+              <span class="contact-method-val">@OPLUCIFER1405</span>
+            </div>
+            <span class="contact-method-arrow" aria-hidden="true">↗</span>
+          </a>
+
+          <!-- Instagram Card -->
+          <a href="https://www.instagram.com/gaurang_1457/" target="_blank" rel="noopener noreferrer"
+            class="contact-method-card">
+            <div class="contact-method-icon">◎</div>
+            <div class="contact-method-content">
+              <span class="contact-method-label">INSTAGRAM</span>
+              <span class="contact-method-val">@gaurang_1457</span>
+            </div>
+            <span class="contact-method-arrow" aria-hidden="true">↗</span>
+          </a>
+        </div>
+
+        <div class="contact-location-strip">
+          <span class="location-dot"></span>
+          <span>Based in Pune, Maharashtra, India · Vishwakarma Institute of Technology (VIT)</span>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Polished Minimal Footer -->
+  <footer class="site-footer">
+    <div class="footer-container">
+      <div class="footer-col">
+        <p class="footer-copy">© Gaurang Jalnapurkar · VIT Pune</p>
+        <p class="footer-sub">Electronics &amp; Telecommunication Engineering</p>
+      </div>
+      <div class="footer-col footer-col--right">
+        <p class="footer-meta">Graphite &amp; Amber · Vanilla HTML, CSS &amp; JavaScript</p>
+        <a href="#hero" class="back-to-top" title="Scroll back to top">
+          <span>Back to Top</span>
+          <span aria-hidden="true">↑</span>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+
+</html>

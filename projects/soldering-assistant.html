@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Intelligent Soldering Assistant Workstation | Gaurang Jalnapurkar</title>
+  <meta name="description" content="Intelligent Soldering Assistant Workstation — Arduino Nano embedded safety system featuring automated ventilation, idle detection, and OLED telemetry.">
+
+  <script>
+    try {
+      const savedTheme = localStorage.getItem('portfolio-theme');
+      if (savedTheme) document.documentElement.setAttribute('data-theme', savedTheme);
+    } catch (e) {}
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../style.css">
+  <script src="../script.js" defer></script>
+</head>
+<body class="project-page-body">
+
+  <div class="scroll-progress-bar" id="scrollProgressBar" aria-hidden="true"></div>
+
+  <header class="top-header">
+    <a href="../index.html#projects" class="brand-logo" aria-label="Back to portfolio home">
+      <span class="logo-symbol">←</span>
+      <span class="logo-text">Back to Projects</span>
+    </a>
+
+    <div class="header-controls">
+      <button class="theme-toggle-btn" id="themeToggleBtn" type="button" aria-label="Switch theme" title="Toggle theme">
+        <span class="theme-icon" aria-hidden="true">☼</span>
+        <span class="theme-label">Theme</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="project-detail-container">
+
+    <header class="project-header">
+      <div class="project-header-meta">
+        <span class="project-category-tag">HARDWARE · EMBEDDED SYSTEMS &amp; SAFETY</span>
+        <span class="skill-badge badge-built">Hardware Prototype</span>
+      </div>
+
+      <h1 class="project-main-title">Intelligent Soldering Assistant Workstation</h1>
+      <p class="project-tagline">An embedded workstation aid designed to improve soldering bench safety and active fume management.</p>
+
+      <div class="project-meta-strip">
+        <div class="meta-strip-item">
+          <span class="strip-label">ROLE / SCOPE</span>
+          <span class="strip-val">Hardware Integration &amp; Firmware</span>
+        </div>
+        <div class="meta-strip-item">
+          <span class="strip-label">TECH STACK</span>
+          <span class="strip-val">Arduino Nano, Sensors, OLED, Relays</span>
+        </div>
+        <div class="meta-strip-item">
+          <span class="strip-label">STATUS</span>
+          <span class="strip-val">Working Prototype</span>
+        </div>
+      </div>
+    </header>
+
+    <section class="project-section">
+      <h2 class="project-section-heading">Overview</h2>
+      <div class="project-prose">
+        <p>
+          Soldering irons pose severe fire and inhalation risks when left unattended or when toxic solder fumes 
+          accumulate in enclosed workspaces.
+        </p>
+        <p>
+          The Intelligent Soldering Assistant Workstation addresses these hazards by combining sensor monitoring, 
+          automated relay-driven fume extraction fan control, safety timers, and an OLED status readout powered by an Arduino Nano.
+        </p>
+      </div>
+    </section>
+
+    <section class="project-section">
+      <h2 class="project-section-heading">Key Features</h2>
+      <div class="project-features-grid">
+        <div class="project-feature-card">
+          <div class="feature-card-header">
+            <span class="feature-icon">🛡</span>
+            <h3 class="feature-title">Idle Iron Safeguard</h3>
+          </div>
+          <p class="feature-desc">
+            Monitors workbench motion and iron status, issuing buzzer alarms and cutting relay power if left unattended.
+          </p>
+        </div>
+
+        <div class="project-feature-card">
+          <div class="feature-card-header">
+            <span class="feature-icon">💨</span>
+            <h3 class="feature-title">Automated Ventilation</h3>
+          </div>
+          <p class="feature-desc">
+            Relay-switched exhaust fan kicks on automatically during active soldering to evacuate flux fumes.
+          </p>
+        </div>
+
+        <div class="project-feature-card">
+          <div class="feature-card-header">
+            <span class="feature-icon">📊</span>
+            <h3 class="feature-title">OLED Telemetry</h3>
+          </div>
+          <p class="feature-desc">
+            I2C display renders real-time workstation status, active session timers, safety warnings, and thermal alerts.
+          </p>
+        </div>
+
+        <div class="project-feature-card">
+          <div class="feature-card-header">
+            <span class="feature-icon">🔔</span>
+            <h3 class="feature-title">Audiovisual Alerts</h3>
+          </div>
+          <p class="feature-desc">
+            Multi-stage LED indicators and piezo buzzer cues communicate status changes clearly even while wearing safety gear.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="project-section">
+      <h2 class="project-section-heading">Hardware Preview</h2>
+      <div class="project-media-container">
+        <div class="project-screenshot-placeholder">
+          <div class="screenshot-box">
+            <span class="shot-icon">🔌</span>
+            <p class="shot-title">Workstation Circuit &amp; Prototype</p>
+            <p class="shot-sub">Hardware bench photos will appear here once added to <code>assets/projects/soldering-assistant/</code></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="project-section">
+      <h2 class="project-section-heading">Project Report &amp; Documentation</h2>
+      <div class="project-links-panel">
+        <p class="links-intro">Project report, circuit diagrams, and Arduino sketches:</p>
+        <div class="links-actions">
+          <a href="../assets/documents/soldering-assistant-report.pdf" class="btn btn-primary" id="solderingPaperLink" data-placeholder="true" target="_blank" rel="noopener noreferrer">
+            <span>Project Report (PDF)</span>
+            <span class="btn-arrow" aria-hidden="true">↓</span>
+          </a>
+          <a href="#" class="btn btn-secondary" data-placeholder="true" target="_blank" rel="noopener noreferrer">
+            <span>GitHub Repository ↗</span>
+          </a>
+          <a href="../index.html#projects" class="btn btn-secondary">
+            <span>← Back to All Projects</span>
+          </a>
+        </div>
+        <p class="repo-note">
+          <span class="note-dot"></span>
+          <span>Report placeholder active. Place your PDF/Word file into <code>assets/documents/soldering-assistant-report.pdf</code></span>
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer project-page-footer">
+    <div class="footer-container">
+      <p class="footer-copy">© Gaurang Jalnapurkar · VIT Pune</p>
+      <p class="footer-meta"><a href="../index.html" class="text-link">← Back to Portfolio</a></p>
+    </div>
+  </footer>
+
+</body>
+</html>
+

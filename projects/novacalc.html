@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NovaCalc: Scientific Calculator | Gaurang Jalnapurkar</title>
+  <meta name="description" content="NovaCalc — Scientific calculator desktop application built with Python and PySide6 featuring a secure AST-based mathematical evaluation engine.">
+
+  <!-- Immediate theme application script (prevents flash of wrong theme before page paint) -->
+  <script>
+    try {
+      const savedTheme = localStorage.getItem('portfolio-theme');
+      if (savedTheme) {
+        document.documentElement.setAttribute('data-theme', savedTheme);
+      }
+    } catch (e) {}
+  </script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../style.css">
+  <script src="../script.js" defer></script>
+</head>
+<body class="project-page-body">
+
+  <!-- Top Scroll Progress Indicator -->
+  <div class="scroll-progress-bar" id="scrollProgressBar" aria-hidden="true"></div>
+
+  <!-- Top Utility Header -->
+  <header class="top-header">
+    <a href="../index.html#projects" class="brand-logo" aria-label="Back to portfolio home">
+      <span class="logo-symbol">←</span>
+      <span class="logo-text">Back to Projects</span>
+    </a>
+
+    <div class="header-controls">
+      <button class="theme-toggle-btn" id="themeToggleBtn" type="button" aria-label="Switch theme" title="Toggle theme">
+        <span class="theme-icon" aria-hidden="true">☼</span>
+        <span class="theme-label">Theme</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Project Detail Main Content -->
+  <main class="project-detail-container">
+
+    <!-- Project Header Banner -->
+    <header class="project-header">
+      <div class="project-header-meta">
+        <span class="project-category-tag">SOFTWARE · DESKTOP APPLICATION</span>
+        <span class="skill-badge badge-built">Completed Build</span>
+      </div>
+
+      <h1 class="project-main-title">NovaCalc</h1>
+      <p class="project-tagline">A modern scientific calculator desktop application built with Python and PySide6.</p>
+
+      <div class="project-meta-strip">
+        <div class="meta-strip-item">
+          <span class="strip-label">ROLE / SCOPE</span>
+          <span class="strip-val">Solo Developer · Architecture &amp; UI</span>
+        </div>
+        <div class="meta-strip-item">
+          <span class="strip-label">TECH STACK</span>
+          <span class="strip-val">Python, PySide6, AST Parsing</span>
+        </div>
+        <div class="meta-strip-item">
+          <span class="strip-label">STATUS</span>
+          <span class="strip-val">Functional Desktop Release</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Overview Section -->
+    <section class="project-section">
+      <h2 class="project-section-heading">Overview</h2>
+      <div class="project-prose">
+        <p>
+          NovaCalc was created to build a dependable, responsive desktop scientific calculator that avoids 
+          the security and parsing pitfalls of conventional implementations.
+        </p>
+        <p>
+          Instead of using Python's built-in <code>eval()</code> function—which poses severe arbitrary code execution risks—NovaCalc 
+          implements a secure mathematical evaluation engine using Python's Abstract Syntax Tree (<code>ast</code>) parsing. This ensures only 
+          whitelisted mathematical operations and functions can ever be computed.
+        </p>
+      </div>
+    </section>
+
+    <!-- Key Technical Highlights -->
+    <section class="project-section">
+      <h2 class="project-section-heading">Technical Highlights &amp; Features</h2>
+      <div class="project-features-grid">
+        <div class="project-feature-card">
+          <div class="feature-card-header">
+            <span class="feature-icon">🛡</span>
+            <h3 class="feature-title">AST Expression Engine</h3>
+          </div>
+          <p class="feature-desc">
+            Custom syntax tree visitor parses mathematical tokens safely without raw evaluation, validating each operation before computing.
+          </p>
+        </div>
+
+        <div class="project-feature-card">
+          <div class="feature-card-header">
+            <span class="feature-icon">📐</span>
+            <h3 class="feature-title">Angle Modes (DEG / RAD)</h3>
+          </div>
+          <p class="feature-desc">
+            Toggle between Degree and Radians modes for trigonometric calculations (sin, cos, tan, and their inverses) with instant conversion.
+          </p>
+        </div>
+
+        <div class="project-feature-card">
+          <div class="feature-card-header">
+            <span class="feature-icon">✖</span>
+            <h3 class="feature-title">Implicit Multiplication</h3>
+          </div>
+          <p class="feature-desc">
+            Supports natural algebraic input syntax like <code>5(3)</code>, <code>2sin(45)</code>, or <code>(2+3)(4-1)</code> without needing manual multiplication symbols.
+          </p>
+        </div>
+
+        <div class="project-feature-card">
+          <div class="feature-card-header">
+            <span class="feature-icon">📜</span>
+            <h3 class="feature-title">Calculation History</h3>
+          </div>
+          <p class="feature-desc">
+            Maintains an interactive scrollable calculation history log, allowing past expressions and results to be referenced or recalled.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Project Screenshots Gallery -->
+    <section class="project-section">
+      <h2 class="project-section-heading">Screenshots &amp; Interface</h2>
+      <div class="project-media-container">
+        <!-- Placeholder: Put screenshots into assets/projects/novacalc/screenshot-1.png -->
+        <div class="project-screenshot-placeholder">
+          <div class="screenshot-box">
+            <span class="shot-icon">🖥</span>
+            <p class="shot-title">NovaCalc Interface Preview</p>
+            <p class="shot-sub">Screenshots will appear here once added to <code>assets/projects/novacalc/</code></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Project Links & Source Code -->
+    <section class="project-section">
+      <h2 class="project-section-heading">Source Code &amp; Repository</h2>
+      <div class="project-links-panel">
+        <p class="links-intro">
+          The complete source code, installation steps, and PySide6 application files are hosted on GitHub:
+        </p>
+        <div class="links-actions">
+          <a href="https://github.com/OPLUCIFER1405/Novocalc" class="btn btn-primary" id="novacalcRepoLink" target="_blank" rel="noopener noreferrer">
+            <span>GitHub Repository</span>
+            <span class="btn-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a href="../index.html#projects" class="btn btn-secondary">
+            <span>← Back to All Projects</span>
+          </a>
+        </div>
+        <p class="repo-note" id="repoPlaceholderNote">
+          <span class="note-dot"></span>
+          <span>Verified active repository: <code>OPLUCIFER1405/Novocalc</code></span>
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer project-page-footer">
+    <div class="footer-container">
+      <p class="footer-copy">© Gaurang Jalnapurkar · VIT Pune</p>
+      <p class="footer-meta"><a href="../index.html" class="text-link">← Back to Portfolio</a></p>
+    </div>
+  </footer>
+
+</body>
+</html>
+

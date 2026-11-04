@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hotel Management System | Research Paper &amp; Code | Gaurang Jalnapurkar</title>
+  <meta name="description" content="Design and development of a desktop Hotel Management System using Python, Tkinter, and MySQL. Features real-time room availability, interactive calendar, automated billing calculations, and relational checkout storage.">
+
+  <!-- Theme initialization to prevent flash of wrong theme -->
+  <script>
+    try {
+      const savedTheme = localStorage.getItem('portfolio-theme');
+      if (savedTheme) document.documentElement.setAttribute('data-theme', savedTheme);
+    } catch (e) {}
+  </script>
+
+  <!-- Typography: DM Serif Display, Manrope, IBM Plex Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../style.css">
+  <script src="../script.js" defer></script>
+</head>
+<body class="project-page-body">
+
+  <!-- Top Progress Bar -->
+  <div class="scroll-progress-bar" id="scrollProgressBar" aria-hidden="true"></div>
+
+  <!-- Minimal Nav Header -->
+  <header class="top-header">
+    <a href="../index.html#projects" class="brand-logo" aria-label="Back to portfolio home">
+      <span class="logo-symbol">←</span>
+      <span class="logo-text">Back to Projects</span>
+    </a>
+
+    <div class="header-controls">
+      <button class="theme-toggle-btn" id="themeToggleBtn" type="button" aria-label="Switch theme" title="Toggle theme">
+        <span class="theme-icon" aria-hidden="true">☼</span>
+        <span class="theme-label">Theme</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Article Content -->
+  <main class="project-detail-container">
+
+    <!-- Paper Header Block -->
+    <header class="project-header">
+      <div class="project-header-meta">
+        <span class="project-category-tag">DESKTOP GUI &amp; RDBMS · RESEARCH PAPER</span>
+        <span class="skill-badge badge-built">Research Project</span>
+      </div>
+
+      <h1 class="project-main-title">Hotel Management System</h1>
+      <p class="project-tagline">
+        Design and Development of a Desktop-Based Hospitality Management System Using Python, Tkinter, and MySQL.
+      </p>
+
+      <!-- Authors & Institution -->
+      <div class="paper-authors-panel">
+        <p class="authors-names">
+          <strong>Authors:</strong> Gaurang Jalnapurkar, Jalaj Lohiya, Vedant Jalnapurkar, Virendra Jejurikar
+        </p>
+        <p class="authors-dept">
+          Department of Engineering, Sciences and Humanities (DESH) · Vishwakarma Institute of Technology (VIT), Pune, Maharashtra, India
+        </p>
+      </div>
+
+      <div class="project-meta-strip">
+        <div class="meta-strip-item">
+          <span class="strip-label">INTERFACE LAYER</span>
+          <span class="strip-val">Python 3 &amp; Tkinter GUI</span>
+        </div>
+        <div class="meta-strip-item">
+          <span class="strip-label">DATABASE LAYER</span>
+          <span class="strip-val">MySQL Relational Storage</span>
+        </div>
+        <div class="meta-strip-item">
+          <span class="strip-label">CALCULATION ENGINE</span>
+          <span class="strip-val">Automated Formula Billing</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Abstract Section -->
+    <section class="project-section">
+      <h2 class="project-section-heading">Abstract</h2>
+      <div class="project-prose">
+        <p>
+          Efficient management of room availability, customer reservations, billing, and checkout is central to hospitality 
+          operations. In small and medium accommodation facilities, these tasks are often handled through paper registers or 
+          disconnected spreadsheets, which leads to duplicated data, booking errors, slow information retrieval, and heavy administrative overhead.
+        </p>
+        <p>
+          This paper presents the design and development of a desktop-based <strong>Hotel Management System</strong> built with 
+          <strong>Python</strong>, <strong>Tkinter</strong>, and <strong>MySQL</strong>. The system offers a graphical interface 
+          for managing room inventory, recording guest reservations, computing accommodation tariffs automatically, and persisting 
+          checkout records into dedicated relational tables.
+        </p>
+        <p>
+          Key features include an <strong>interactive calendar modal</strong> for intuitive date picking, a real-time room 
+          telemetry dashboard, <strong>color-coded room status tracking</strong> (green for available, red for booked), 
+          parameterized query architecture to prevent SQL injection, and dual light/dark interface themes.
+        </p>
+        <p class="paper-keywords">
+          <strong>Keywords:</strong> <code>Hotel Management System</code>, <code>Python</code>, <code>Tkinter</code>, <code>MySQL</code>, <code>Relational Database</code>, <code>Automated Billing</code>, <code>Desktop GUI</code>.
+        </p>
+      </div>
+    </section>
+
+    <!-- Problem Statement & Core Objectives -->
+    <section class="project-section">
+      <h2 class="project-section-heading">Problem Statement &amp; System Objectives</h2>
+      <div class="project-prose">
+        <p>
+          Manual hotel management procedures make it notoriously difficult to keep accurate real-time room availability records, 
+          process reservations reliably, and calculate stay charges without arithmetic mistakes. Without a centralized information system, 
+          retrieving historical guest stays and updating room cleanliness or occupancy states takes longer and introduces human error.
+        </p>
+      </div>
+
+      <div class="project-features-grid">
+        <div class="project-feature-card">
+          <div class="feature-card-header">
+            <span class="feature-icon">1</span>
+            <h3 class="feature-title">Real-Time Inventory</h3>
+          </div>
+          <p class="feature-desc">
+            Monitor room availability instantly with visual color indicators (<span style="color: #48bb78; font-weight: 600;">green</span> for available, <span style="color: #f56565; font-weight: 600;">red</span> for booked) across Treeview tables.
+          </p>
+        </div>
+
+        <div class="project-feature-card">
+          <div class="feature-card-header">
+            <span class="feature-icon">2</span>
+            <h3 class="feature-title">Automated Billing Engine</h3>
+          </div>
+          <p class="feature-desc">
+            Calculates exact accommodation totals automatically from room rates and date deltas, eliminating manual calculation discrepancies.
+          </p>
+        </div>
+
+        <div class="project-feature-card">
+          <div class="feature-card-header">
+            <span class="feature-icon">3</span>
+            <h3 class="feature-title">Relational Integrity</h3>
+          </div>
+          <p class="feature-desc">
+            Structured MySQL schema separates active reservations from completed checkout archives to preserve audit trails and avoid duplicate records.
+          </p>
+        </div>
+
+        <div class="project-feature-card">
+          <div class="feature-card-header">
+            <span class="feature-icon">4</span>
+            <h3 class="feature-title">Interactive GUI Calendar</h3>
+          </div>
+          <p class="feature-desc">
+            Custom Tkinter monthly calendar dialog prevents invalid date entries and past-date reservations with client-side datetime bounds.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- System Architecture -->
+    <section class="project-section">
+      <h2 class="project-section-heading">Three-Layer System Architecture</h2>
+      <div class="project-prose">
+        <p>
+          The system follows a modular three-tier logical architecture designed for clean separation of concerns:
+        </p>
+      </div>
+
+      <div class="project-features-grid">
+        <div class="project-feature-card">
+          <div class="feature-card-header">
+            <span class="feature-icon">🖥</span>
+            <h3 class="feature-title">1. Presentation Layer (Tkinter)</h3>
+          </div>
+          <p class="feature-desc">
+            Constructed with Tkinter and ttk Treeview components. Houses the status dashboard, booking entry controls, modal calendar date picker, and theme switcher.
+          </p>
+        </div>
+
+        <div class="project-feature-card">
+          <div class="feature-card-header">
+            <span class="feature-icon">⚙</span>
+            <h3 class="feature-title">2. Application Logic (Python)</h3>
+          </div>
+          <p class="feature-desc">
+            Enforces validation rules: ensures check-out date is strictly later than check-in, verifies room availability, executes billing equations, and coordinates database commits.
+          </p>
+        </div>
+
+        <div class="project-feature-card">
+          <div class="feature-card-header">
+            <span class="feature-icon">🗄</span>
+            <h3 class="feature-title">3. Database Layer (MySQL)</h3>
+          </div>
+          <p class="feature-desc">
+            Persistent storage divided into three tables: <code>rooms</code> (room details and availability status), <code>bookings</code> (active stays), and <code>checkout</code> (historical logs).
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Billing Formulation -->
+    <section class="project-section">
+      <h2 class="project-section-heading">Mathematical Formulation: Accommodation Billing</h2>
+      <div class="project-prose">
+        <p>
+          When a reservation is submitted, Python evaluates the date bounds using the <code>datetime</code> module. 
+          The total cost is calculated deterministically via Equation (1):
+        </p>
+        <div class="formula-box" style="background-color: var(--color-surface); border: 1px solid var(--color-border); border-radius: 8px; padding: 1.5rem; margin: 1.25rem 0; font-family: var(--font-mono); font-size: 1.05rem; color: var(--color-accent); text-align: center;">
+          Total Amount = Room Price per Day × (Check-out Date − Check-in Date)<sub>in days</sub> &nbsp;&nbsp;&nbsp;[Eq. 1]
+        </div>
+        <p>
+          For example, a Deluxe Suite priced at ₹2,000 per day booked from the 10th to the 13th of a month yields an elapsed stay of 3 days and generates an exact invoice total of ₹6,000, which is logged into MySQL along with the guest credentials.
+        </p>
+      </div>
+    </section>
+
+    <!-- Test Scenarios -->
+    <section class="project-section">
+      <h2 class="project-section-heading">Verification &amp; Functional Test Plan</h2>
+      <div class="project-prose">
+        <p>
+          The system was systematically evaluated against 8 functional test scenarios covering edge cases, date validity, and data persistence:
+        </p>
+      </div>
+
+      <div class="project-features-grid">
+        <div class="project-feature-card">
+          <div class="feature-card-header">
+            <span class="feature-icon">T1</span>
+            <h3 class="feature-title">Valid Room Booking</h3>
+          </div>
+          <p class="feature-desc">
+            Booking an available room with valid future dates updates room status to 'Booked', adds record to bookings table, and decrements available count.
+          </p>
+        </div>
+
+        <div class="project-feature-card">
+          <div class="feature-card-header">
+            <span class="feature-icon">T2</span>
+            <h3 class="feature-title">Date Order Validation</h3>
+          </div>
+          <p class="feature-desc">
+            Entering a check-out date earlier than or identical to check-in date is trapped by client validation and rejected with an explicit error dialog.
+          </p>
+        </div>
+
+        <div class="project-feature-card">
+          <div class="feature-card-header">
+            <span class="feature-icon">T5</span>
+            <h3 class="feature-title">Conflict Prevention</h3>
+          </div>
+          <p class="feature-desc">
+            Attempting to book a room currently flagged as 'Booked' is blocked at the query level (<code>status='Available'</code> clause), preventing double bookings.
+          </p>
+        </div>
+
+        <div class="project-feature-card">
+          <div class="feature-card-header">
+            <span class="feature-icon">T6</span>
+            <h3 class="feature-title">Checkout Archival</h3>
+          </div>
+          <p class="feature-desc">
+            Checking out a guest transfers the full stay history to the <code>checkout</code> table, deletes the active booking, and marks the room 'Available' again.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Full Python & Tkinter Implementation Code -->
+    <section class="project-section" id="code-snippet">
+      <h2 class="project-section-heading">Python Desktop Source Code</h2>
+      <div class="project-prose">
+        <p>
+          The full standalone Python implementation integrating Tkinter UI components, calendar date pickers, and MySQL Connector execution:
+        </p>
+        <pre class="project-code-snippet" style="max-height: 520px; overflow-y: auto;"><code>import tkinter as tk
+from tkinter import ttk, messagebox
+import mysql.connector
+from datetime import datetime
+import calendar
+
+# ---------- DATABASE CONNECTION ----------
+db = mysql.connector.connect(
+    host="localhost",
+    user="root",
+    password="",  
+    database="hotel"
+)
+cursor = db.cursor()
+
+# ---------- THEMES DEFINITION ----------
+THEMES = {
+    "dark": {
+        "bg": "#1f2933",
+        "card": "#2d3748",
+        "text": "#e5e7eb",
+        "accent": "#4c9aff",
+        "btn": "#374151",
+        "disabled": "#6b7280"
+    },
+    "light": {
+        "bg": "#f3f4f6",
+        "card": "#ffffff",
+        "text": "#111827",
+        "accent": "#2563eb",
+        "btn": "#e5e7eb",
+        "disabled": "#9ca3af"
+    }
+}
+current_theme = "light"
+
+# ---------- INTERACTIVE CALENDAR MODAL ----------
+def open_calendar(target_var):
+    cal_win = tk.Toplevel(root)
+    cal_win.resizable(False, False)
+    cal_win.grab_set()
+
+    state = {"year": datetime.now().year, "month": datetime.now().month}
+    today = datetime.now().replace(hour=0, minute=0, second=0, microsecond=0)
+
+    def draw():
+        for w in cal_frame.winfo_children():
+            w.destroy()
+
+        t = THEMES[current_theme]
+        cal_win.configure(bg=t["card"])
+        header.configure(bg=t["card"])
+        title.configure(bg=t["card"], fg=t["text"])
+        title.config(text=f"{calendar.month_name[state['month']]} {state['year']}")
+
+        for i, d in enumerate(["Mo","Tu","We","Th","Fr","Sa","Su"]):
+            tk.Label(cal_frame, text=d, bg=t["card"], fg=t["text"]).grid(row=0, column=i)
+
+        for r, week in enumerate(calendar.monthcalendar(state["year"], state["month"]), 1):
+            for c, day in enumerate(week):
+                if day == 0:
+                    continue
+                sel = datetime(state["year"], state["month"], day)
+                if sel &lt; today:
+                    tk.Label(cal_frame, text=day, fg=t["disabled"], bg=t["card"], width=3).grid(row=r, column=c)
+                else:
+                    tk.Button(
+                        cal_frame, text=day, width=3, bg=t["btn"], fg=t["text"], relief="flat",
+                        command=lambda d=day: (
+                            target_var.set(f"{state['year']}-{state['month']:02d}-{d:02d}"),
+                            cal_win.destroy()
+                        )
+                    ).grid(row=r, column=c)
+
+    def prev_m():
+        state["month"], state["year"] = (12, state["year"]-1) if state["month"] == 1 else (state["month"]-1, state["year"])
+        draw()
+
+    def next_m():
+        state["month"], state["year"] = (1, state["year"]+1) if state["month"] == 12 else (state["month"]+1, state["year"])
+        draw()
+
+    header = tk.Frame(cal_win)
+    header.pack(pady=5)
+    tk.Button(header, text="&lt;", command=prev_m).grid(row=0, column=1)
+    title = tk.Label(header, font=("Segoe UI", 12, "bold"))
+    title.grid(row=0, column=2, padx=10)
+    tk.Button(header, text="&gt;", command=next_m).grid(row=0, column=3)
+
+    cal_frame = tk.Frame(cal_win)
+    cal_frame.pack(padx=10, pady=5)
+    draw()
+
+# ---------- BOOKING WORKFLOW & BILLING ----------
+def book_room():
+    try:
+        f = datetime.strptime(from_date.get(), "%Y-%m-%d")
+        t = datetime.strptime(to_date.get(), "%Y-%m-%d")
+        today = datetime.now().replace(hour=0, minute=0, second=0, microsecond=0)
+        if f &lt; today or t &lt;= f:
+            raise ValueError
+    except:
+        messagebox.showerror("Date Error", "Invalid booking dates selected.")
+        return
+
+    cursor.execute(
+        "SELECT price FROM rooms WHERE room_id=%s AND status='Available'",
+        (room_id.get(),)
+    )
+    r = cursor.fetchone()
+    if not r:
+        messagebox.showerror("Error", "Room is not currently available.")
+        return
+
+    # Equation (1): Tariff calculation
+    total = r[0] * (t - f).days
+
+    cursor.execute(
+        "INSERT INTO bookings (room_id, customer_name, from_date, to_date, total) VALUES (%s,%s,%s,%s,%s)",
+        (room_id.get(), cname.get(), from_date.get(), to_date.get(), total)
+    )
+    cursor.execute("UPDATE rooms SET status='Booked' WHERE room_id=%s", (room_id.get(),))
+    db.commit()
+
+    load_rooms()
+    load_bookings()
+
+# ---------- CHECKOUT ARCHIVAL ----------
+def checkout_room():
+    cursor.execute("SELECT * FROM bookings WHERE booking_id=%s", (checkout_id.get(),))
+    b = cursor.fetchone()
+    if not b:
+        messagebox.showerror("Error", "Booking ID not found.")
+        return
+
+    cursor.execute(
+        "INSERT INTO checkout (booking_id, room_id, customer_name, from_date, to_date, total_amount) VALUES (%s,%s,%s,%s,%s,%s)",
+        (b[0], b[1], b[2], b[3], b[4], b[5])
+    )
+    cursor.execute("DELETE FROM bookings WHERE booking_id=%s", (b[0],))
+    cursor.execute("UPDATE rooms SET status='Available' WHERE room_id=%s", (b[1],))
+    db.commit()
+
+    load_rooms()
+    load_bookings()
+    load_checkout()</code></pre>
+      </div>
+    </section>
+
+    <!-- Downloads and Back Link Panel -->
+    <section class="project-section">
+      <h2 class="project-section-heading">Project Files &amp; Downloads</h2>
+      <div class="project-links-panel">
+        <p class="links-intro">
+          Download the standalone Python script and review the academic research paper:
+        </p>
+        <div class="links-actions">
+          <a href="../assets/projects/hotel-management/hotel_management.py" class="btn btn-primary" download>
+            <span>Download Python Script (.py)</span>
+            <span class="btn-arrow" aria-hidden="true">↓</span>
+          </a>
+          <a href="../index.html#projects" class="btn btn-secondary">
+            <span>← Back to All Projects</span>
+          </a>
+        </div>
+        <p class="repo-note">
+          <span class="note-dot"></span>
+          <span>Department of DESH · Vishwakarma Institute of Technology (VIT), Pune · Database &amp; Desktop Software Project</span>
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Minimal Footer -->
+  <footer class="site-footer project-page-footer">
+    <div class="footer-container">
+      <p class="footer-copy">© Gaurang Jalnapurkar · VIT Pune</p>
+      <p class="footer-meta"><a href="../index.html" class="text-link">← Back to Portfolio</a></p>
+    </div>
+  </footer>
+
+</body>
+</html>
