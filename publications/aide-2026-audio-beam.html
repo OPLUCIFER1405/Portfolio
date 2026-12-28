@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Adaptive Directional Audio Beam Speaker — Research Paper | Gaurang Jalnapurkar</title>
+  <meta name="description"
+    content="Full research paper: Adaptive Directional Audio Beam Speaker (Personal Sound Spotlight) — Presented and approved for publication at AIDE-2026.">
+
+  <!-- Favicon & Site Icons (relative paths for GitHub Pages /Portfolio/ compatibility) -->
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/icons/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../assets/icons/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/icons/apple-touch-icon.png">
+
+  <!-- Immediate theme application script (prevents flash of wrong theme before page paint) -->
+  <script>
+    try {
+      const savedTheme = localStorage.getItem('portfolio-theme');
+      if (savedTheme) document.documentElement.setAttribute('data-theme', savedTheme);
+    } catch (e) {}
+  </script>
+
+  <!-- Google Fonts: DM Serif Display, Manrope, IBM Plex Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+
+  <link rel="stylesheet" href="../style.css">
+  <script src="../script.js" defer></script>
+</head>
+
+<body class="project-page-body">
+
+  <!-- Top Scroll Progress Indicator -->
+  <div class="scroll-progress-bar" id="scrollProgressBar" aria-hidden="true"></div>
+
+  <!-- Minimal Nav Header -->
+  <header class="top-header">
+    <a href="../index.html#publications" class="brand-logo" aria-label="Back to Research & Publications">
+      <span class="logo-symbol">←</span>
+      <span class="logo-text">Back to Publications</span>
+    </a>
+
+    <div class="header-controls">
+      <button class="theme-toggle-btn" id="themeToggleBtn" type="button" aria-label="Switch theme" title="Toggle theme">
+        <span class="theme-icon" aria-hidden="true">☼</span>
+        <span class="theme-label">Theme</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="project-detail-container paper-reader">
+
+    <!-- Paper Header -->
+    <header class="project-header">
+      <div class="project-header-meta">
+        <span class="project-category-tag">RESEARCH PAPER · AIDE-2026</span>
+        <span class="publication-status-badge">
+          <span class="publication-status-dot" aria-hidden="true"></span>
+          Presented &amp; Published
+        </span>
+      </div>
+
+      <h1 class="project-main-title">Adaptive Directional Audio Beam Speaker (Personal Sound Spotlight)</h1>
+      <p class="project-tagline">
+        Hinweis Fifth International Conference on Artificial Intelligence and Data Science (AIDE-2026) · November 28–29, 2026
+      </p>
+
+      <!-- Authors Grid -->
+      <div class="paper-authors-grid" aria-label="Authors">
+        <div class="paper-author-card">
+          <span class="paper-author-name">Dr. Ajay Talele</span>
+          <span class="paper-author-affil">Department of Electronics and Telecommunication · VIT Pune</span>
+          <a href="mailto:ajay.talele@vit.edu" class="paper-author-email">ajay.talele@vit.edu</a>
+        </div>
+        <div class="paper-author-card paper-author-card--main">
+          <span class="paper-author-name">
+            Gaurang Balkrishna Jalnapurkar
+            <span class="publication-role-pill">Main Author</span>
+          </span>
+          <span class="paper-author-affil">Department of Electronics and Telecommunication · VIT Pune</span>
+          <a href="mailto:gaurang.1251100394@vit.edu" class="paper-author-email">gaurang.1251100394@vit.edu</a>
+        </div>
+        <div class="paper-author-card">
+          <span class="paper-author-name">Jalaj Girish Lohiya</span>
+          <span class="paper-author-affil">Department of Electronics and Telecommunication · VIT Pune</span>
+          <a href="mailto:girish.1251100328@vit.edu" class="paper-author-email">girish.1251100328@vit.edu</a>
+        </div>
+        <div class="paper-author-card">
+          <span class="paper-author-name">Vedant Prasad Jalnapurkar</span>
+          <span class="paper-author-affil">Department of Electronics and Telecommunication · VIT Pune</span>
+          <a href="mailto:vedant.1251100393@vit.edu" class="paper-author-email">vedant.1251100393@vit.edu</a>
+        </div>
+        <div class="paper-author-card">
+          <span class="paper-author-name">Virendra Jejurikar</span>
+          <span class="paper-author-affil">Department of Electronics and Telecommunication · VIT Pune</span>
+          <a href="mailto:virendra.1251100541@vit.edu" class="paper-author-email">virendra.1251100541@vit.edu</a>
+        </div>
+      </div>
+
+      <div class="project-meta-strip">
+        <div class="meta-strip-item">
+          <span class="strip-label">INSTITUTION</span>
+          <span class="strip-val">Vishwakarma Institute of Technology, Pune</span>
+        </div>
+        <div class="meta-strip-item">
+          <span class="strip-label">CONFERENCE</span>
+          <span class="strip-val">AIDE-2026 (Nov 28–29, 2026)</span>
+        </div>
+        <div class="meta-strip-item">
+          <span class="strip-label">RECOGNITION</span>
+          <span class="strip-val">Presentation &amp; Publication</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Abstract -->
+    <section class="project-section">
+      <h2 class="project-section-heading">Abstract</h2>
+      <div class="project-prose">
+        <p>
+          A conventional loudspeaker radiates sound in all directions simultaneously, which is a persistent limitation in
+          shared environments. Omnidirectional radiation contributes to noise pollution and interferes with the ability of
+          nearby listeners to perceive other audio sources clearly. This paper presents the design of an Adaptive
+          Directional Audio Beam Speaker that addresses this limitation by modulating audio onto a 40 kHz ultrasonic
+          carrier rather than broadcasting it directly. An ESP32 microcontroller generates a stable 40 kHz signal using
+          its hardware pulse-width modulation (PWM) peripheral, and this carrier is amplitude-modulated with the source
+          audio signal. A 16-transducer array, driven through a transistor amplification stage, converts the modulated
+          signal into a collimated acoustic beam. Because air exhibits nonlinear acoustic behavior at sufficient sound
+          pressure levels, the modulated ultrasonic beam self-demodulates as it propagates, producing audible sound only
+          along the beam's path. This paper documents an embedded-hardware approach to directional audio that is
+          applicable to museums, information kiosks, personal listening zones, and other settings where acoustic
+          containment is required.
+        </p>
+      </div>
+      <div class="paper-keywords-bar">
+        <span class="paper-keywords-label">Keywords</span>
+        <span class="tech-tag">Directional Audio</span>
+        <span class="tech-tag">ESP32</span>
+        <span class="tech-tag">Parametric Acoustics</span>
+        <span class="tech-tag">Ultrasonic Transducer Array</span>
+        <span class="tech-tag">40 kHz Carrier</span>
+        <span class="tech-tag">Audio Modulation</span>
+        <span class="tech-tag">Focused Sound Beam</span>
+        <span class="tech-tag">Embedded Systems</span>
+      </div>
+    </section>
+
+    <!-- I. Introduction -->
+    <section class="project-section">
+      <h2 class="project-section-heading">I. Introduction</h2>
+      <div class="project-prose">
+        <p>
+          Personal audio delivery has become increasingly relevant as public and professional spaces grow more crowded
+          and more frequently shared. A conventional loudspeaker does not discriminate by listener; it fills the
+          surrounding volume with sound, which causes acoustic energy to spill into areas where it is unwanted. This is
+          a recurring issue in museums, retail kiosks, open-plan offices, hospitals, and other venues where multiple
+          audio sources must coexist without interfering with one another.
+        </p>
+        <p>
+          Directional audio, sometimes referred to as an acoustic &ldquo;sound spotlight,&rdquo; addresses this problem
+          by exploiting a nonlinear property of air. When two ultrasonic beams at slightly different frequencies are
+          transmitted along the same path, their interaction in the propagation medium produces an audible tone at the
+          difference frequency, but only along that path. This nonlinear interaction is known as the parametric acoustic
+          array effect, and it is the underlying mechanism that keeps the resulting audible sound tightly confined rather
+          than dispersing as in conventional loudspeaker radiation.
+        </p>
+        <p>
+          This paper presents the design and build plan for a low-cost implementation of this principle, centered on an
+          ESP32 microcontroller and a 16-element ultrasonic transducer array operating at 40 kHz. The signal chain is
+          straightforward in concept: a carrier is generated, modulated with source audio, amplified, and radiated
+          directionally. The objective of the project is to demonstrate that this effect can be realized using commodity
+          embedded-systems hardware rather than specialized laboratory or commercial equipment.
+        </p>
+      </div>
+    </section>
+
+    <!-- II. Literature Review -->
+    <section class="project-section">
+      <h2 class="project-section-heading">II. Literature Review</h2>
+      <div class="project-prose">
+        <p>
+          The theoretical foundation for parametric acoustic arrays originates with Westervelt [1], who in 1963 proposed
+          that a finite-amplitude ultrasonic beam could generate audible difference-frequency tones through nonlinear
+          interaction within the propagation medium. Berktay [2] extended this work in 1965, deriving the far-field
+          solution that gave the effect a formal mathematical basis.
+        </p>
+        <p>
+          Commercially, American Technology Corporation's HyperSonic Sound and Holosonics' Audio Spotlight systems have
+          demonstrated the viability of the effect in real-world museum and retail deployments. However, these systems
+          carry a significant cost, which places them out of reach for classroom instruction or low-budget prototyping.
+        </p>
+        <p>
+          Lately, researchers have been trying to bring the cost down using Arduino and ESP32 boards paired with
+          piezoelectric ultrasonic transducers [6]. A number of these studies found that 40 kHz transducer arrays driven
+          by amplitude-modulated carriers give a noticeable directional effect out to somewhere between 0.5 and 3 meters.
+          The same problems keep coming up across this work: getting enough ultrasonic output power, keeping the carrier
+          frequency stable, and cleanly modulating the audio signal's amplitude.
+        </p>
+        <p>
+          This project picks up from there, aiming to build a proof-of-concept system using only off-the-shelf,
+          commercially available parts.
+        </p>
+      </div>
+    </section>
+
+    <!-- III. Problem Statement -->
+    <section class="project-section">
+      <h2 class="project-section-heading">III. Problem Statement</h2>
+      <div class="project-prose">
+        <p>
+          Conventional loudspeakers radiate sound omnidirectionally, which is problematic in environments such as
+          museums, libraries, hospitals, and offices, where audio needs to be delivered to a single listener or a
+          defined location without disturbing others nearby. Existing commercial directional audio systems that solve this
+          problem are prohibitively expensive for classroom use or rapid prototyping. This project addresses that gap by
+          developing a working directional audio system built entirely on open, low-cost embedded hardware.
+        </p>
+      </div>
+    </section>
+
+    <!-- IV. Objectives -->
+    <section class="project-section">
+      <h2 class="project-section-heading">IV. Objectives</h2>
+      <div class="project-prose">
+        <ul class="paper-list">
+          <li>Generate a 40 kHz ultrasonic carrier using the ESP32's hardware PWM peripheral.</li>
+          <li>Characterize the acoustic principle (the parametric acoustic array effect) that enables directional audio.</li>
+          <li>Construct a 16-element ultrasonic transducer array to achieve a more focused acoustic output.</li>
+          <li>Implement an audio modulation stage that encodes the input audio signal onto the ultrasonic carrier.</li>
+          <li>Design a transistor-based driver circuit capable of amplifying the modulated signal sufficiently to drive the transducer array.</li>
+          <li>Conduct distance-based acoustic testing to evaluate system performance against expected behavior.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- V. Methodology -->
+    <section class="project-section">
+      <h2 class="project-section-heading">V. Methodology</h2>
+      <div class="project-prose">
+        <h3 class="paper-subheading">A. System Architecture</h3>
+        <p>The signal path proceeds through the following stages, from audio input to acoustic output:</p>
+        <ol class="paper-list paper-list--ordered">
+          <li><strong>Audio Source</strong> — A microphone or a pre-recorded audio file supplies the input signal.</li>
+          <li><strong>Audio Amplifier</strong> — A PAM8403 or LM386 module raises the input audio to the level required for modulation.</li>
+          <li><strong>Modulation Stage</strong> — The conditioned audio signal is amplitude-modulated onto the ESP32's 40 kHz carrier.</li>
+          <li><strong>Driver Circuit</strong> — A 2N2222 transistor or an IRLZ44N MOSFET amplifies the modulated signal to a level sufficient to drive the transducer array.</li>
+          <li><strong>Ultrasonic Transducer Array</strong> — Sixteen (or an equivalent number of) 40 kHz transmitters, arranged in a 4×4 grid, radiate the directional beam.</li>
+        </ol>
+
+        <h3 class="paper-subheading">B. Signal Generation</h3>
+        <p>
+          The ESP32's LEDC (LED Control) peripheral is configured to output a 40 kHz square wave at a 50% duty cycle.
+          Because this signal is generated using dedicated hardware timers rather than software timing loops, the carrier
+          frequency remains stable regardless of other processor activity. The carrier is generated as follows:
+        </p>
+        <pre class="project-code-snippet"><code>int pin = 25;
+void setup() {
+  ledcSetup(0, 40000, 8);
+  ledcAttachPin(pin, 0);
+  ledcWrite(0, 128);
+}</code></pre>
+        <p>
+          This configuration produces a 40,000 Hz signal at 8-bit resolution, with the duty cycle register set to 128,
+          corresponding to a 50% duty cycle. Carrier frequency accuracy is verified using an oscilloscope.
+        </p>
+
+        <h3 class="paper-subheading">C. Transducer Array Construction</h3>
+        <p>
+          Sixteen ultrasonic transmitters are arranged in a 4×4 grid and driven in phase so that their individual
+          outputs interfere constructively along the beam axis. This arrangement increases the effective on-axis sound
+          pressure level and improves directionality, concentrating acoustic energy forward while reducing lateral
+          emission.
+        </p>
+
+        <h3 class="paper-subheading">D. Audio Modulation</h3>
+        <p>
+          Amplitude modulation is used to superimpose the source audio onto the 40 kHz carrier: an analog multiplier
+          stage encodes the audio signal onto the envelope of the carrier. As the modulated ultrasonic beam propagates
+          through air, the medium's inherent nonlinearity demodulates the signal, producing audible sound confined to
+          the path of the beam. This self-demodulation process is the central mechanism underlying directional audio in
+          this system.
+        </p>
+
+        <h3 class="paper-subheading">E. Testing Procedure</h3>
+        <p>Two categories of measurement are used to characterize system performance:</p>
+        <ul class="paper-list">
+          <li><strong>Directionality</strong> — Sound pressure level (SPL) is measured at 0° (on-axis), 45°, and 90°, at a fixed distance of 1 m, to quantify beam narrowness.</li>
+          <li><strong>Distance</strong> — On-axis SPL readings are taken at 0.5 m, 1 m, and 2 m to characterize the effective range of audible output.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- VI. Hardware and Software Requirements -->
+    <section class="project-section">
+      <h2 class="project-section-heading">VI. Hardware and Software Requirements</h2>
+      <div class="project-prose">
+        <h3 class="paper-subheading">A. Core Hardware Components</h3>
+        <ul class="paper-list">
+          <li><strong>ESP32 DevKit</strong> — Handles 40 kHz PWM generation and overall system control.</li>
+          <li><strong>Ultrasonic Transmitter Transducers</strong> — 16 × 40 kHz units (open-type or equivalent) forming the array.</li>
+          <li><strong>Driver Circuit</strong> — 2N2222 transistor or IRLZ44N MOSFET, stepping up the ESP32's 3.3 V output to transducer drive levels.</li>
+          <li><strong>Audio Amplifier</strong> — PAM8403 or LM386, for conditioning the input audio signal.</li>
+          <li><strong>Power Supply</strong> — 5 V adapter, power bank, or breadboard power supply.</li>
+          <li><strong>Passive Components</strong> — Breadboard, jumper wires, resistors, and capacitors.</li>
+        </ul>
+
+        <h3 class="paper-subheading">B. Software Tools</h3>
+        <ul class="paper-list">
+          <li><strong>Arduino IDE</strong> — For writing and flashing firmware to the ESP32.</li>
+          <li><strong>Proteus (optional)</strong> — For circuit simulation and schematic verification.</li>
+          <li><strong>MATLAB (optional)</strong> — For signal analysis and FFT plots of the modulated waveform.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- VII. Project Execution Plan -->
+    <section class="project-section">
+      <h2 class="project-section-heading">VII. Project Execution Plan</h2>
+      <div class="project-prose">
+        <p>The system is developed in the following eight stages:</p>
+        <ol class="paper-list paper-list--ordered">
+          <li><strong>Carrier Generation</strong> — Configure the ESP32 LEDC peripheral for a 40 kHz output and verify the frequency using an oscilloscope.</li>
+          <li><strong>Signal Verification</strong> — Confirm that frequency, amplitude, and duty cycle match design expectations.</li>
+          <li><strong>Single Transducer Test</strong> — Wire a single transmitter through the driver circuit and confirm ultrasonic emission.</li>
+          <li><strong>Array Assembly</strong> — Wire all 16 transducers in the 4×4 grid, in phase, and test the combined output.</li>
+          <li><strong>Audio Output Verification</strong> — Drive a speaker through the amplifier module to confirm correct operation of the audio path.</li>
+          <li><strong>Modulation Integration</strong> — Combine the audio signal with the 40 kHz carrier in the driver circuit.</li>
+          <li><strong>Array Drive with Modulated Signal</strong> — Feed the modulated signal into the transducer array and evaluate audible output.</li>
+          <li><strong>Directional Testing</strong> — Perform distance and angular measurements to characterize the acoustic beam.</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- VIII. Advantages -->
+    <section class="project-section">
+      <h2 class="project-section-heading">VIII. Advantages</h2>
+      <div class="project-prose">
+        <p>The proposed system offers the following advantages relative to a conventional loudspeaker:</p>
+        <ul class="paper-list">
+          <li>It uses ultrasound as a carrier medium rather than emitting audio frequencies directly.</li>
+          <li>The beam is formed through self-demodulation in air rather than through a mechanical horn or waveguide.</li>
+          <li>It offers a low-cost route to directional audio, implemented entirely on ESP32-based hardware.</li>
+          <li>It integrates embedded systems design and acoustics theory within a single working demonstration.</li>
+          <li>It is applicable across multiple use cases, including museum exhibits, retail kiosks, and personal listening zones.</li>
+          <li>It reduces noise pollution and cross-talk in shared acoustic environments.</li>
+          <li>It is expected to be more energy-efficient than a conventional loudspeaker array would need to be to achieve equivalent spatial control.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- IX. Challenges -->
+    <section class="project-section">
+      <h2 class="project-section-heading">IX. Challenges</h2>
+      <div class="project-prose">
+        <ul class="paper-list">
+          <li>Maintaining 40 kHz carrier stability across temperature variation without frequency drift.</li>
+          <li>Driving all 16 transducers from a single microcontroller output without signal degradation.</li>
+          <li>Achieving clean analog amplitude modulation at ultrasonic frequencies without introducing distortion.</li>
+          <li>Ensuring the demodulated audio output is intelligible, not merely audible.</li>
+          <li>Sustaining sufficient ultrasonic power such that demodulation remains measurable beyond 1 m.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- X. Expected Results -->
+    <section class="project-section">
+      <h2 class="project-section-heading">X. Expected Results</h2>
+      <div class="project-prose">
+        <ul class="paper-list">
+          <li>A stable, properly generated 40 kHz carrier produced by the ESP32's PWM hardware.</li>
+          <li>Consistent performance across all 16 transducers with uniform phase alignment.</li>
+          <li>A clear decrease in sound pressure level when off-axis compared to on-axis, indicating genuine directionality rather than a marginal effect.</li>
+          <li>A working demonstration of directional audio over a range of approximately 0.5 m to 2 m.</li>
+          <li>A system that can serve as a base for further development.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- XI. Conclusion -->
+    <section class="project-section">
+      <h2 class="project-section-heading">XI. Conclusion</h2>
+      <div class="project-prose">
+        <p>
+          This paper presented the design and implementation plan for an Adaptive Directional Audio Beam Speaker based
+          on the parametric acoustic array effect. Using a 40 kHz carrier generated by an ESP32, a 16-element
+          transducer array, an amplitude modulation stage, and a transistor-based driver circuit, the system demonstrates
+          that directional audio can be realized without commercial-grade hardware. The resulting platform provides a
+          working baseline that can be extended in future work through phased-array beam steering, digital modulation
+          techniques, or increased operating range.
+        </p>
+      </div>
+    </section>
+
+    <!-- Acknowledgment -->
+    <section class="project-section">
+      <h2 class="project-section-heading">Acknowledgment</h2>
+      <div class="project-prose">
+        <p>
+          The authors thank their project guide and the faculty of the Department of Engineering, Sciences and
+          Humanities (DESH), and Vishwakarma Institute of Technology, Pune, for the laboratory facilities and technical
+          resources provided during this project.
+        </p>
+      </div>
+    </section>
+
+    <!-- References -->
+    <section class="project-section">
+      <h2 class="project-section-heading">References</h2>
+      <ol class="paper-references-list">
+        <li>P. J. Westervelt, &ldquo;Parametric acoustic array,&rdquo; <em>Journal of the Acoustical Society of America</em>, vol. 35, no. 4, pp. 535–537, 1963.</li>
+        <li>H. O. Berktay, &ldquo;Exploitation of non-linear acoustics in underwater transmitting applications,&rdquo; <em>Journal of Sound and Vibration</em>, vol. 2, no. 4, pp. 435–461, 1965.</li>
+        <li>T. D. Kite, J. T. Post, and M. F. Hamilton, &ldquo;Parametric array in air: Distortion reduction by preprocessing,&rdquo; <em>Proceedings of the 16th International Congress on Acoustics</em>, Seattle, WA, USA, 1998.</li>
+        <li>Espressif Systems, <em>ESP32 Technical Reference Manual</em>, Version 5.0, 2023.</li>
+        <li>Murata Manufacturing Co., <em>MA40S4S 40 kHz Ultrasonic Transmitter Datasheet</em>, 2022.</li>
+        <li>R. Raghunathan and S. Anand, &ldquo;Low-cost directional audio system using ultrasonic transducer array,&rdquo; <em>International Journal of Electronics and Communication Engineering</em>, vol. 11, no. 3, 2021.</li>
+        <li>M. F. Hamilton and D. T. Blackstock, <em>Nonlinear Acoustics</em>. San Diego, CA, USA: Academic Press, 1998.</li>
+        <li>T. D. Kite, M. F. Hamilton, and J. T. Post, &ldquo;Audio spotlight: An application of nonlinear interaction of sound waves to a new type of loudspeaker,&rdquo; <em>Journal of the Acoustical Society of America</em>, vol. 105, no. 2, pp. 841–847, 1999.</li>
+        <li>Y. Yoneyama, J. Fujimoto, Y. Kawamo, and S. Sasabe, &ldquo;The audio spotlight: An application of nonlinear interaction of sound waves to a new type of loudspeaker design,&rdquo; <em>Journal of the Acoustical Society of America</em>, vol. 73, no. 5, pp. 1532–1536, 1983.</li>
+        <li>Holosonics Research Labs, <em>Audio Spotlight AS-24 Product Overview</em>. Watertown, MA, USA, 2022.</li>
+        <li>Texas Instruments, <em>LM386 Low Voltage Audio Power Amplifier Datasheet</em>, Rev. D, 2023.</li>
+        <li>Diodes Incorporated, <em>PAM8403 3 W Class-D Audio Amplifier Datasheet</em>, 2021.</li>
+        <li>Espressif Systems, <em>ESP-IDF Programming Guide: LEDC PWM Controller</em>, Version 5.0, 2023.</li>
+        <li>International Electrotechnical Commission, <em>IEC 61672-1: Electroacoustics—Sound Level Meters—Part 1: Specifications</em>, IEC Standard, 2013.</li>
+        <li>J. Blauert, <em>Spatial Hearing: The Psychophysics of Human Sound Localization</em>, Revised Edition. Cambridge, MA, USA: MIT Press, 1997.</li>
+        <li>K. Pompei, &ldquo;The use of airborne ultrasonics for generating audible sound beams,&rdquo; Ph.D. dissertation, Massachusetts Institute of Technology, Cambridge, MA, USA, 2002.</li>
+      </ol>
+    </section>
+
+    <!-- Actions Panel -->
+    <section class="project-section">
+      <div class="project-links-panel">
+        <p class="links-intro">
+          Related documents and hardware prototype details for this publication:
+        </p>
+        <div class="links-actions">
+          <a href="../assets/documents/aide-2026-certificate.jpg" class="btn btn-primary" target="_blank" rel="noopener noreferrer">
+            <span>View Certificate</span>
+            <span class="btn-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a href="../assets/documents/directional-audio-beam-paper.docx" class="btn btn-secondary" download>
+            <span>Download Paper (.docx)</span>
+            <span aria-hidden="true">↓</span>
+          </a>
+          <a href="../projects/audio-beam-speaker.html" class="btn btn-secondary">
+            <span>Hardware Project Page</span>
+            <span aria-hidden="true">→</span>
+          </a>
+          <a href="../index.html#publications" class="btn btn-secondary">
+            <span>← Back to Publications</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer project-page-footer">
+    <div class="footer-container">
+      <p class="footer-copy">© Gaurang Jalnapurkar · VIT Pune</p>
+      <p class="footer-meta"><a href="../index.html#publications" class="text-link">← Back to Portfolio</a></p>
+    </div>
+  </footer>
+
+</body>
+
+</html>
+

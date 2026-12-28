@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="512" height="512" role="img" aria-label="GJ monogram">
+  <rect width="100" height="100" fill="#191A19"/>
+  <!-- Letter G — warm off-white -->
+  <path fill="#F5F3ED" d="M 56.44 31.60 A 27.5 27.5 0 1 0 63.46 48.50 L 35 48.50 L 35 58.00 L 51.00 58.00 A 17 17 0 1 1 48.63 38.63 Z"/>
+  <!-- Letter J — amber -->
+  <path fill="#D5A45F" d="M 80.50 22.50 L 91.00 22.50 L 91.00 58.50 A 18.5 18.5 0 0 1 58.33 70.39 L 66.37 63.64 A 8.0 8.0 0 0 0 80.50 58.50 Z"/>
+</svg>
+

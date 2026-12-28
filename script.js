@@ -351,8 +351,8 @@ document.addEventListener('DOMContentLoaded', () => {
       authorRole: 'Main Author',
       institution: 'Vishwakarma Institute of Technology, Pune, Maharashtra, India',
       description: 'A research project exploring directional audio transmission using ultrasonic waves. The work was presented at the Hinweis Fifth International Conference on Artificial Intelligence and Data Science (AIDE-2026) and approved for publication.',
-      // TODO: Replace '#' with the official publication URL or DOI once available
-      paperUrl: '#',
+      // Internal reader page containing the full paper text (replace with official DOI/URL anytime)
+      paperUrl: 'publications/aide-2026-audio-beam.html',
       paperLabel: 'Read Published Paper',
       certificateUrl: 'assets/documents/aide-2026-certificate.jpg',
       certificateAlt: 'Certificate of Presentation & Publication awarded to Gaurang Balkrishna Jalnapurkar for the research paper Adaptive Directional Audio Beam Speaker (Personal Sound Spotlight) at the Hinweis Fifth International Conference on Artificial Intelligence and Data Science (AIDE-2026), November 28–29, 2026.',
@@ -534,13 +534,16 @@ document.addEventListener('DOMContentLoaded', () => {
       const paperLink = createEl('a', 'btn btn-primary');
       paperLink.href = hasPaperUrl ? pub.paperUrl : '#';
       paperLink.appendChild(createEl('span', '', pub.paperLabel || 'Read Published Paper'));
-      const paperArrow = createEl('span', 'btn-arrow', '↗');
+      const isExternalPaper = hasPaperUrl && /^https?:\/\//i.test(pub.paperUrl.trim());
+      const paperArrow = createEl('span', 'btn-arrow', isExternalPaper ? '↗' : '→');
       paperArrow.setAttribute('aria-hidden', 'true');
       paperLink.appendChild(paperArrow);
 
       if (hasPaperUrl) {
-        paperLink.target = '_blank';
-        paperLink.rel = 'noopener noreferrer';
+        if (isExternalPaper) {
+          paperLink.target = '_blank';
+          paperLink.rel = 'noopener noreferrer';
+        }
       } else {
         paperLink.setAttribute('data-placeholder', 'true');
         paperLink.title = 'Official publication link will be added once available';
