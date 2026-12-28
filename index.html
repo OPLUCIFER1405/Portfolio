@@ -80,6 +80,10 @@
         <span class="nav-indicator"></span>
         <span class="nav-text">Projects</span>
       </a>
+      <a href="#publications" class="nav-item" data-section="publications">
+        <span class="nav-indicator"></span>
+        <span class="nav-text">Research</span>
+      </a>
       <a href="#experience" class="nav-item" data-section="experience">
         <span class="nav-indicator"></span>
         <span class="nav-text">Experience</span>
@@ -817,11 +821,39 @@
     </section>
 
     <!-- ========================================================
-         SECTION 5: EXPERIENCE & ACTIVITIES
+         SECTION 5: RESEARCH & PUBLICATIONS
+         Data-driven via the `publications` array in script.js
+         ======================================================== -->
+    <section class="section-container publications-section reveal" id="publications">
+      <div class="section-header">
+        <span class="section-number">05</span>
+        <h2 class="section-title">Research &amp; Publications</h2>
+      </div>
+
+      <div class="publications-intro">
+        <p class="publications-description">
+          Peer-reviewed research papers, conference presentations, and academic publications documenting my engineering explorations.
+        </p>
+      </div>
+
+      <!-- Cards are rendered dynamically from `publications` in script.js for easy future additions -->
+      <div class="publications-list" id="publicationsList"></div>
+
+      <noscript>
+        <p class="publications-noscript">
+          <strong>Adaptive Directional Audio Beam Speaker (Personal Sound Spotlight)</strong> —
+          Hinweis Fifth International Conference on Artificial Intelligence and Data Science (AIDE-2026), November 28–29, 2026.
+          <a href="assets/documents/aide-2026-certificate.jpg" target="_blank" rel="noopener noreferrer">View Certificate</a>
+        </p>
+      </noscript>
+    </section>
+
+    <!-- ========================================================
+         SECTION 6: EXPERIENCE & ACTIVITIES
          ======================================================== -->
     <section class="section-container reveal" id="experience">
       <div class="section-header">
-        <span class="section-number">05</span>
+        <span class="section-number">06</span>
         <h2 class="section-title">Experience &amp; Activities</h2>
       </div>
 
@@ -865,11 +897,11 @@
     </section>
 
     <!-- ========================================================
-         SECTION 6: BEYOND THE BUILD
+         SECTION 7: BEYOND THE BUILD
          ======================================================== -->
     <section class="section-container reveal" id="beyond">
       <div class="section-header">
-        <span class="section-number">06</span>
+        <span class="section-number">07</span>
         <h2 class="section-title">Beyond the Build</h2>
       </div>
 
@@ -953,11 +985,11 @@
     </section>
 
     <!-- ========================================================
-         SECTION 7: THE LITTLE THINGS
+         SECTION 8: THE LITTLE THINGS
          ======================================================== -->
     <section class="section-container reveal" id="little-things">
       <div class="section-header">
-        <span class="section-number">07</span>
+        <span class="section-number">08</span>
         <h2 class="section-title">The Little Things</h2>
       </div>
 
@@ -1113,11 +1145,11 @@
     </section>
 
     <!-- ========================================================
-         SECTION 8: CONTACT
+         SECTION 9: CONTACT
          ======================================================== -->
     <section class="section-container reveal" id="contact">
       <div class="section-header">
-        <span class="section-number">08</span>
+        <span class="section-number">09</span>
         <h2 class="section-title">Get in Touch</h2>
       </div>
 
@@ -1204,6 +1236,29 @@
       </div>
     </div>
   </footer>
+
+  <!-- Certificate Lightbox Modal (Accessible image viewer for publication certificates) -->
+  <div class="cert-lightbox" id="certLightbox" role="dialog" aria-modal="true" aria-labelledby="certLightboxTitle" hidden>
+    <div class="cert-lightbox-backdrop" data-lightbox-close></div>
+    <div class="cert-lightbox-dialog">
+      <div class="cert-lightbox-header">
+        <h3 class="cert-lightbox-title" id="certLightboxTitle">Certificate Preview</h3>
+        <div class="cert-lightbox-controls">
+          <a href="#" class="cert-lightbox-open-link" id="certLightboxOpenLink" target="_blank" rel="noopener noreferrer" aria-label="Open original certificate image in a new tab">
+            <span>Open Original</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+          <button type="button" class="cert-lightbox-close" id="certLightboxCloseBtn" aria-label="Close certificate viewer" title="Close (Esc)">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+      </div>
+      <div class="cert-lightbox-body">
+        <img src="" alt="" class="cert-lightbox-img" id="certLightboxImg">
+      </div>
+      <p class="cert-lightbox-caption" id="certLightboxCaption"></p>
+    </div>
+  </div>
 
 </body>
 

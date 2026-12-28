@@ -1557,7 +1557,469 @@ body {
 }
 
 /* --------------------------------------------------------------------------
-   14. SECTION 5: EXPERIENCE & ACTIVITIES
+   13b. SECTION 5: RESEARCH & PUBLICATIONS
+   Data-driven publication cards with uncropped certificate preview & lightbox
+   -------------------------------------------------------------------------- */
+.publications-intro {
+  margin-bottom: 2.5rem;
+}
+
+.publications-description {
+  font-size: 1.02rem;
+  line-height: 1.8;
+  color: var(--color-text-muted);
+  max-width: 680px;
+}
+
+.publications-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.publications-noscript {
+  margin-top: 1.5rem;
+  padding: 1.25rem 1.5rem;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius-sm);
+  color: var(--color-text-muted);
+  font-size: 0.95rem;
+}
+
+.publications-noscript a {
+  color: var(--color-accent);
+  margin-left: 0.4rem;
+}
+
+/* Individual Publication Card (matches Featured Projects card identity) */
+.publication-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(260px, 0.9fr);
+  gap: 2.25rem;
+  align-items: start;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-top: 2px solid var(--color-accent);
+  border-radius: 14px;
+  padding: 2.2rem 2rem;
+  transition: transform 0.35s var(--transition-timing),
+              border-color 0.3s ease,
+              box-shadow 0.3s ease;
+}
+
+.publication-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--color-accent);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.24), 0 0 22px var(--color-accent-subtle);
+}
+
+[data-theme="light"] .publication-card:hover {
+  box-shadow: 0 14px 30px rgba(41, 40, 36, 0.08), 0 0 18px var(--color-accent-subtle);
+}
+
+.publication-content {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  min-width: 0;
+}
+
+.publication-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.publication-category {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  color: var(--color-accent);
+  text-transform: uppercase;
+}
+
+.publication-status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.28rem 0.75rem;
+  border-radius: var(--border-radius-pill);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  background-color: var(--color-accent-subtle);
+  color: var(--color-accent);
+  border: 1px solid rgba(213, 164, 95, 0.45);
+  white-space: nowrap;
+}
+
+[data-theme="light"] .publication-status-badge {
+  border-color: rgba(180, 123, 55, 0.4);
+}
+
+.publication-status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--color-accent);
+  flex-shrink: 0;
+}
+
+.publication-title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.5rem, 2.2vw, 2rem);
+  font-weight: 400;
+  line-height: 1.25;
+  color: var(--color-text);
+  letter-spacing: -0.01em;
+}
+
+.publication-conference {
+  font-family: var(--font-sans);
+  font-size: 0.96rem;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--color-text);
+}
+
+.publication-conference-edition {
+  color: var(--color-accent);
+  font-family: var(--font-mono);
+  font-size: 0.86rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.publication-desc {
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  line-height: 1.75;
+  color: var(--color-text-muted);
+}
+
+/* Compact verified metadata block */
+.publication-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.95rem 1.5rem;
+  padding: 1.05rem 1.2rem;
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--border-radius-sm);
+}
+
+.publication-meta-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-width: 0;
+}
+
+.publication-meta-item--full {
+  grid-column: 1 / -1;
+}
+
+.publication-meta-label {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.publication-meta-value {
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--color-text);
+  line-height: 1.45;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.publication-role-pill {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 0.15rem 0.5rem;
+  border-radius: var(--border-radius-pill);
+  background-color: var(--color-accent-subtle);
+  color: var(--color-accent);
+  border: 1px solid rgba(213, 164, 95, 0.38);
+}
+
+[data-theme="light"] .publication-role-pill {
+  border-color: rgba(180, 123, 55, 0.38);
+}
+
+/* Action links row */
+.publication-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--color-border-subtle);
+}
+
+.publication-actions .btn {
+  padding: 0.7rem 1.35rem;
+  font-size: 0.86rem;
+}
+
+.publication-action-note {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--color-text-muted);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+/* Certificate Thumbnail Preview Column */
+.publication-cert-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.cert-preview-btn {
+  width: 100%;
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  padding: 0.55rem;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  text-align: left;
+  transition: border-color var(--transition-speed) ease,
+              box-shadow var(--transition-speed) ease,
+              transform var(--transition-speed) var(--transition-timing);
+}
+
+.cert-preview-btn:hover {
+  border-color: var(--color-accent);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+  transform: translateY(-2px);
+}
+
+[data-theme="light"] .cert-preview-btn:hover {
+  box-shadow: 0 10px 22px rgba(41, 40, 36, 0.12);
+}
+
+.cert-preview-frame {
+  width: 100%;
+  border-radius: 6px;
+  overflow: hidden;
+  background-color: #FFFFFF;
+}
+
+.cert-preview-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: contain;
+  transition: transform 0.35s var(--transition-timing);
+}
+
+.cert-preview-btn:hover .cert-preview-img {
+  transform: scale(1.015);
+}
+
+.cert-preview-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.15rem 0.25rem 0.1rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--color-text-muted);
+  transition: color var(--transition-speed) ease;
+}
+
+.cert-preview-btn:hover .cert-preview-footer {
+  color: var(--color-accent);
+}
+
+.cert-expand-icon {
+  font-size: 0.85rem;
+  line-height: 1;
+}
+
+/* Certificate Lightbox Modal */
+body.lightbox-open {
+  overflow: hidden;
+}
+
+.cert-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(0.75rem, 3vw, 2rem);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.22s ease, visibility 0.22s ease;
+}
+
+.cert-lightbox[hidden] {
+  display: none;
+}
+
+.cert-lightbox.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.cert-lightbox-backdrop {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(15, 16, 15, 0.84);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+[data-theme="light"] .cert-lightbox-backdrop {
+  background-color: rgba(41, 40, 36, 0.76);
+}
+
+.cert-lightbox-dialog {
+  position: relative;
+  z-index: 1;
+  width: min(96vw, 1060px);
+  max-height: 92vh;
+  max-height: 92dvh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+  transform: scale(0.97);
+  transition: transform 0.22s var(--transition-timing);
+}
+
+.cert-lightbox.is-open .cert-lightbox-dialog {
+  transform: scale(1);
+}
+
+.cert-lightbox-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.9rem 1.2rem;
+  border-bottom: 1px solid var(--color-border-subtle);
+  background-color: var(--color-surface);
+}
+
+.cert-lightbox-title {
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--color-text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cert-lightbox-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-shrink: 0;
+}
+
+.cert-lightbox-open-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--color-accent);
+  text-decoration: none;
+  padding: 0.38rem 0.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius-sm);
+  transition: border-color var(--transition-speed) ease, background-color var(--transition-speed) ease;
+}
+
+.cert-lightbox-open-link:hover {
+  border-color: var(--color-accent);
+  background-color: var(--color-accent-subtle);
+}
+
+.cert-lightbox-close {
+  width: 34px;
+  height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--border-radius-sm);
+  border: 1px solid var(--color-border);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-size: 1.35rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: border-color var(--transition-speed) ease, color var(--transition-speed) ease;
+}
+
+.cert-lightbox-close:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+.cert-lightbox-body {
+  flex: 1;
+  min-height: 0;
+  padding: clamp(0.75rem, 2vw, 1.25rem);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-bg);
+  overflow: auto;
+}
+
+.cert-lightbox-img {
+  max-width: 100%;
+  max-height: calc(92vh - 170px);
+  max-height: calc(92dvh - 170px);
+  width: auto;
+  height: auto;
+  display: block;
+  object-fit: contain;
+  border-radius: 4px;
+  background-color: #FFFFFF;
+}
+
+.cert-lightbox-caption {
+  padding: 0.7rem 1.2rem;
+  border-top: 1px solid var(--color-border-subtle);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--color-text-muted);
+  text-align: center;
+  background-color: var(--color-surface);
+}
+
+/* --------------------------------------------------------------------------
+   14. SECTION 6: EXPERIENCE & ACTIVITIES
    -------------------------------------------------------------------------- */
 .experience-list {
   display: flex;
@@ -2553,6 +3015,16 @@ body {
     gap: 1.6rem;
   }
 
+  .publication-card {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+  }
+
+  .publication-cert-panel {
+    max-width: 440px;
+    width: 100%;
+  }
+
   .beyond-grid {
     grid-template-columns: 1fr;
     gap: 1.6rem;
@@ -2654,6 +3126,40 @@ body {
   .project-gallery-grid {
     grid-template-columns: 1fr;
     gap: 1rem;
+  }
+
+  /* Research & Publications responsive on mobile */
+  .publication-card {
+    padding: 1.5rem 1.25rem;
+    gap: 1.4rem;
+  }
+
+  .publication-meta-grid {
+    grid-template-columns: 1fr;
+    gap: 0.85rem;
+    padding: 0.95rem 1rem;
+  }
+
+  .publication-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .publication-actions .btn {
+    justify-content: center;
+  }
+
+  .cert-lightbox-header {
+    padding: 0.75rem 0.9rem;
+    gap: 0.65rem;
+  }
+
+  .cert-lightbox-open-link span:first-child {
+    display: none;
+  }
+
+  .cert-lightbox-open-link {
+    padding: 0.38rem 0.55rem;
   }
 
   /* Beyond, Little Things, Contact & Experience Mobile */

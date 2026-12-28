@@ -333,4 +333,287 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  /* --------------------------------------------------------------------------
+   * 11. RESEARCH & PUBLICATIONS (Data-Driven Cards + Certificate Lightbox)
+   * To add a future publication, duplicate an object inside `publications`
+   * below and update its fields — no HTML edits required.
+   * -------------------------------------------------------------------------- */
+  const publications = [
+    {
+      id: 'aide-2026-audio-beam',
+      title: 'Adaptive Directional Audio Beam Speaker (Personal Sound Spotlight)',
+      status: 'Presented & Published',
+      recognition: 'Certificate of Presentation & Publication',
+      conference: 'Hinweis Fifth International Conference on Artificial Intelligence and Data Science',
+      edition: 'AIDE-2026',
+      dates: 'November 28–29, 2026',
+      author: 'Gaurang Balkrishna Jalnapurkar',
+      authorRole: 'Main Author',
+      institution: 'Vishwakarma Institute of Technology, Pune, Maharashtra, India',
+      description: 'A research project exploring directional audio transmission using ultrasonic waves. The work was presented at the Hinweis Fifth International Conference on Artificial Intelligence and Data Science (AIDE-2026) and approved for publication.',
+      // TODO: Replace '#' with the official publication URL or DOI once available
+      paperUrl: '#',
+      paperLabel: 'Read Published Paper',
+      certificateUrl: 'assets/documents/aide-2026-certificate.jpg',
+      certificateAlt: 'Certificate of Presentation & Publication awarded to Gaurang Balkrishna Jalnapurkar for the research paper Adaptive Directional Audio Beam Speaker (Personal Sound Spotlight) at the Hinweis Fifth International Conference on Artificial Intelligence and Data Science (AIDE-2026), November 28–29, 2026.',
+      certificateCaption: 'Certificate of Presentation & Publication · Hinweis Fifth International Conference on AI & Data Science (AIDE-2026)'
+    }
+  ];
+
+  // Small helper to create elements cleanly with textContent (prevents HTML injection issues)
+  const createEl = (tag, className, text) => {
+    const el = document.createElement(tag);
+    if (className) el.className = className;
+    if (typeof text === 'string') el.textContent = text;
+    return el;
+  };
+
+  // Lightbox viewer elements
+  const certLightbox = document.getElementById('certLightbox');
+  const certLightboxImg = document.getElementById('certLightboxImg');
+  const certLightboxTitle = document.getElementById('certLightboxTitle');
+  const certLightboxCaption = document.getElementById('certLightboxCaption');
+  const certLightboxOpenLink = document.getElementById('certLightboxOpenLink');
+  const certLightboxCloseBtn = document.getElementById('certLightboxCloseBtn');
+  let lastLightboxTrigger = null;
+  let lightboxCloseTimer = null;
+
+  const openCertLightbox = (pub, triggerEl) => {
+    if (!certLightbox || !certLightboxImg || !pub.certificateUrl) return;
+
+    // Cancel any pending close animation timer so rapid reopen doesn't hide the modal
+    if (lightboxCloseTimer) {
+      window.clearTimeout(lightboxCloseTimer);
+      lightboxCloseTimer = null;
+    }
+
+    lastLightboxTrigger = triggerEl || document.activeElement;
+    certLightboxImg.src = pub.certificateUrl;
+    certLightboxImg.alt = pub.certificateAlt || `Certificate for ${pub.title}`;
+
+    if (certLightboxTitle) {
+      certLightboxTitle.textContent = pub.edition
+        ? `${pub.recognition || 'Certificate'} — ${pub.edition}`
+        : (pub.recognition || 'Certificate Preview');
+    }
+    if (certLightboxCaption) {
+      certLightboxCaption.textContent = pub.certificateCaption || pub.title;
+    }
+    if (certLightboxOpenLink) {
+      certLightboxOpenLink.href = pub.certificateUrl;
+    }
+
+    certLightbox.hidden = false;
+    document.body.classList.add('lightbox-open');
+
+    // Trigger fade-in on the next animation frame so CSS transition runs smoothly
+    window.requestAnimationFrame(() => {
+      certLightbox.classList.add('is-open');
+      if (certLightboxCloseBtn) certLightboxCloseBtn.focus();
+    });
+  };
+
+  const closeCertLightbox = () => {
+    if (!certLightbox || certLightbox.hidden) return;
+
+    certLightbox.classList.remove('is-open');
+    document.body.classList.remove('lightbox-open');
+
+    const finalizeClose = () => {
+      lightboxCloseTimer = null;
+      certLightbox.hidden = true;
+      if (certLightboxImg) certLightboxImg.removeAttribute('src');
+      if (lastLightboxTrigger && typeof lastLightboxTrigger.focus === 'function') {
+        lastLightboxTrigger.focus();
+      }
+      lastLightboxTrigger = null;
+    };
+
+    if (lightboxCloseTimer) window.clearTimeout(lightboxCloseTimer);
+    if (prefersReducedMotion) {
+      finalizeClose();
+    } else {
+      lightboxCloseTimer = window.setTimeout(finalizeClose, 220);
+    }
+  };
+
+  if (certLightbox) {
+    certLightbox.querySelectorAll('[data-lightbox-close]').forEach(el => {
+      el.addEventListener('click', closeCertLightbox);
+    });
+
+    if (certLightboxCloseBtn) {
+      certLightboxCloseBtn.addEventListener('click', closeCertLightbox);
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (certLightbox.hidden) return;
+
+      if (e.key === 'Escape') {
+        closeCertLightbox();
+        return;
+      }
+
+      // Keep keyboard Tab focus inside the open dialog
+      if (e.key === 'Tab') {
+        const focusables = [certLightboxOpenLink, certLightboxCloseBtn].filter(Boolean);
+        if (focusables.length === 0) return;
+
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    });
+  }
+
+  // Render publication cards from the `publications` array
+  const publicationsList = document.getElementById('publicationsList');
+  if (publicationsList && publications.length > 0) {
+    const createMetaItem = (label, value, extraClass, roleBadge) => {
+      const item = createEl('div', `publication-meta-item${extraClass ? ` ${extraClass}` : ''}`);
+      item.appendChild(createEl('span', 'publication-meta-label', label));
+
+      const valEl = createEl('span', 'publication-meta-value', value);
+      if (roleBadge) {
+        valEl.appendChild(createEl('span', 'publication-role-pill', roleBadge));
+      }
+      item.appendChild(valEl);
+      return item;
+    };
+
+    publications.forEach(pub => {
+      const card = createEl('article', 'publication-card');
+      card.id = `pub-${pub.id}`;
+
+      // Left column: paper metadata, description & action links
+      const content = createEl('div', 'publication-content');
+
+      const topRow = createEl('div', 'publication-card-top');
+      const categoryText = pub.edition
+        ? `CONFERENCE PUBLICATION · ${pub.edition}`
+        : 'CONFERENCE PUBLICATION';
+      topRow.appendChild(createEl('span', 'publication-category', categoryText));
+
+      const statusBadge = createEl('span', 'publication-status-badge');
+      const statusDot = createEl('span', 'publication-status-dot');
+      statusDot.setAttribute('aria-hidden', 'true');
+      statusBadge.appendChild(statusDot);
+      statusBadge.appendChild(document.createTextNode(pub.status));
+      topRow.appendChild(statusBadge);
+      content.appendChild(topRow);
+
+      content.appendChild(createEl('h3', 'publication-title', pub.title));
+
+      const conferenceEl = createEl('p', 'publication-conference', pub.conference);
+      if (pub.edition) {
+        conferenceEl.appendChild(document.createTextNode(' '));
+        conferenceEl.appendChild(createEl('span', 'publication-conference-edition', `(${pub.edition})`));
+      }
+      content.appendChild(conferenceEl);
+
+      content.appendChild(createEl('p', 'publication-desc', pub.description));
+
+      const metaGrid = createEl('div', 'publication-meta-grid');
+      metaGrid.appendChild(createMetaItem('Author', pub.author, 'publication-meta-item--full', pub.authorRole));
+      metaGrid.appendChild(createMetaItem('Institution', pub.institution, 'publication-meta-item--full'));
+      metaGrid.appendChild(createMetaItem('Conference Dates', pub.dates));
+      metaGrid.appendChild(createMetaItem('Recognition', pub.recognition));
+      content.appendChild(metaGrid);
+
+      // Action buttons: Read Published Paper & View Certificate
+      const actions = createEl('div', 'publication-actions');
+      const hasPaperUrl = Boolean(pub.paperUrl && pub.paperUrl.trim() !== '' && pub.paperUrl.trim() !== '#');
+
+      const paperLink = createEl('a', 'btn btn-primary');
+      paperLink.href = hasPaperUrl ? pub.paperUrl : '#';
+      paperLink.appendChild(createEl('span', '', pub.paperLabel || 'Read Published Paper'));
+      const paperArrow = createEl('span', 'btn-arrow', '↗');
+      paperArrow.setAttribute('aria-hidden', 'true');
+      paperLink.appendChild(paperArrow);
+
+      if (hasPaperUrl) {
+        paperLink.target = '_blank';
+        paperLink.rel = 'noopener noreferrer';
+      } else {
+        paperLink.setAttribute('data-placeholder', 'true');
+        paperLink.title = 'Official publication link will be added once available';
+        let resetTimer = null;
+        const defaultLabel = paperLink.innerHTML;
+        paperLink.addEventListener('click', (e) => {
+          e.preventDefault();
+          if (resetTimer) window.clearTimeout(resetTimer);
+          paperLink.textContent = 'Link coming soon';
+          resetTimer = window.setTimeout(() => {
+            paperLink.innerHTML = defaultLabel;
+            resetTimer = null;
+          }, 1800);
+        });
+      }
+      actions.appendChild(paperLink);
+
+      if (pub.certificateUrl) {
+        const certLink = createEl('a', 'btn btn-secondary');
+        certLink.href = pub.certificateUrl;
+        certLink.appendChild(createEl('span', '', 'View Certificate'));
+        const certIcon = createEl('span', 'cert-expand-icon', '⤢');
+        certIcon.setAttribute('aria-hidden', 'true');
+        certLink.appendChild(certIcon);
+        certLink.addEventListener('click', (e) => {
+          e.preventDefault();
+          openCertLightbox(pub, certLink);
+        });
+        actions.appendChild(certLink);
+      }
+
+      if (!hasPaperUrl) {
+        const note = createEl('span', 'publication-action-note');
+        const noteDot = createEl('span', 'note-dot');
+        noteDot.setAttribute('aria-hidden', 'true');
+        note.appendChild(noteDot);
+        note.appendChild(createEl('span', '', 'Official paper URL / DOI pending'));
+        actions.appendChild(note);
+      }
+
+      content.appendChild(actions);
+      card.appendChild(content);
+
+      // Right column: uncropped clickable certificate thumbnail preview
+      if (pub.certificateUrl) {
+        const certPanel = createEl('div', 'publication-cert-panel');
+        const previewBtn = createEl('button', 'cert-preview-btn');
+        previewBtn.type = 'button';
+        previewBtn.setAttribute('aria-label', `Enlarge certificate for ${pub.title}`);
+
+        const frame = createEl('div', 'cert-preview-frame');
+        const img = createEl('img', 'cert-preview-img');
+        img.src = pub.certificateUrl;
+        img.alt = pub.certificateAlt || `Certificate for ${pub.title}`;
+        img.loading = 'lazy';
+        frame.appendChild(img);
+
+        const footer = createEl('div', 'cert-preview-footer');
+        footer.appendChild(createEl('span', '', 'Click to enlarge certificate'));
+        const expandGlyph = createEl('span', 'cert-expand-icon', '⤢');
+        expandGlyph.setAttribute('aria-hidden', 'true');
+        footer.appendChild(expandGlyph);
+
+        previewBtn.appendChild(frame);
+        previewBtn.appendChild(footer);
+        previewBtn.addEventListener('click', () => openCertLightbox(pub, previewBtn));
+
+        certPanel.appendChild(previewBtn);
+        card.appendChild(certPanel);
+      }
+
+      publicationsList.appendChild(card);
+    });
+  }
+
 });
